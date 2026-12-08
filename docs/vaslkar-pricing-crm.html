@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وصل‌کار | موتور قیمت‌گذاری پویا و مدیریت مشتریان (VASLKAR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --bg-input: #0f172a;
+      --border: #1f2937;
+      --border-light: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --purple: #8b5cf6;
+      --radius: 14px;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+    body { background: var(--bg-main); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    /* Header */
+    header {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 24px;
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+    }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.3px; }
+    .brand span { font-size: 0.78rem; color: var(--text-secondary); display: block; }
+
+    .fx-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+    .fx-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .fx-item label { color: var(--text-secondary); font-size: 0.78rem; }
+    .fx-item input {
+      width: 105px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--emerald);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: left;
+      direction: ltr;
+      font-size: 0.88rem;
+    }
+    .fx-item input:focus { outline: none; border-color: var(--accent); }
+    .fx-status {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .fx-status.offline { background: var(--amber-bg); color: var(--amber); }
+
+    /* Container & Tabs */
+    .container { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { background: var(--bg-card); color: var(--text-primary); }
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+    .badge-count {
+      background: var(--rose);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 4px; height: 100%;
+      background: var(--accent);
+    }
+    .kpi-card.emerald::after { background: var(--emerald); }
+    .kpi-card.amber::after { background: var(--amber); }
+    .kpi-card.rose::after { background: var(--rose); }
+    .kpi-label { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--text-primary); direction: ltr; text-align: right; }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16,185,129,0.3); }
+    .btn-emerald:hover { background: var(--emerald); color: #fff; }
+    .btn-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+    .btn-amber:hover { background: var(--amber); color: #000; }
+    .btn-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244,63,94,0.3); }
+    .btn-rose:hover { background: var(--rose); color: #fff; }
+    .btn-ghost { background: var(--bg-input); color: var(--text-secondary); border-color: var(--border-light); }
+    .btn-ghost:hover { color: var(--text-primary); border-color: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; }
+    .form-group input, .form-group select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: right;
+      padding: 12px 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .num { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    /* Badges */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--emerald-bg); color: var(--emerald); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--rose-bg); color: var(--rose); }
+    .pill-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .chart-box { height: 290px; position: relative; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--emerald);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    .settings-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      background: rgba(59, 130, 246, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .settings-strip .mini-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .settings-strip input, .settings-strip select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 5px 8px;
+      border-radius: 7px;
+      width: 85px;
+      direction: ltr;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 14px; }
+      header { padding: 12px 14px; }
+      .kpi-value { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">VK</div>
+      <div>
+        <h1>وصل‌کار | VASLKAR Engine</h1>
+        <span>موتور قیمت‌گذاری پویا، حاشیه سود و رادار مشتریان</span>
+      </div>
+    </div>
+
+    <div class="fx-bar">
+      <div class="fx-item">
+        <label>تتر (تومان):</label>
+        <input type="number" id="usdtRate" value="82500" step="100" onchange="onFxManualChange()" />
+      </div>
+      <div class="fx-item">
+        <label>لیر ترکیه (تومان):</label>
+        <input type="number" id="tryRate" value="2350" step="10" onchange="onFxManualChange()" />
+      </div>
+      <button class="btn btn-emerald btn-sm" onclick="fetchLiveUSDT()" id="fetchFxBtn">↻ آپدیت لحظه‌ای</button>
+      <span class="fx-status" id="fxStatus">دستی / آماده</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('pricing', this)">⚡ موتور قیمت‌گذاری و کاتالوگ</button>
+    <button class="tab-btn" onclick="switchTab('customers', this)">
+      👥 رادار انقضا و مشتریان
+      <span class="badge-count" id="expiringBadge" style="display:none;">0</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('analytics', this)">📊 داشبورد سودآوری</button>
+    <button class="tab-btn" onclick="switchTab('backup', this)">💾 بک‌آپ و تنظیمات</button>
+  </div>
+
+  <!-- Top KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">کل فروش ثبت‌شده (تومان)</div>
+      <div class="kpi-value" id="kpiRevenue">0</div>
+      <div class="kpi-sub" id="kpiOrdersCount">0 اشتراک ثبت شده</div>
+    </div>
+    <div class="kpi-card emerald">
+      <div class="kpi-label">سود خالص تجمعی (تومان)</div>
+      <div class="kpi-value" id="kpiProfit">0</div>
+      <div class="kpi-sub" id="kpiAvgMargin">میانگین حاشیه سود: 0%</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">در آستانه انقضا (≤ ۳ روز)</div>
+      <div class="kpi-value" id="kpiExpiring">0</div>
+      <div class="kpi-sub">نیازمند ارسال پیام تمدید</div>
+    </div>
+    <div class="kpi-card rose">
+      <div class="kpi-label">اشتراک‌های منقضی شده</div>
+      <div class="kpi-value" id="kpiExpired">0</div>
+      <div class="kpi-sub">فرصت بازگشت مشتری</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: PRICING ENGINE -->
+  <div id="tab-pricing" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⚙️ پارامترهای محافظت از حاشیه سود (FX & Fee Shield)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="copyTelegramPriceList()">📋 کپی لیست قیمت تلگرام</button>
+        </div>
+      </div>
+
+      <div class="settings-strip">
+        <div class="mini-field">
+          <span>بافر نوسان ارز (%):</span>
+          <input type="number" id="fxBuffer" value="2" step="0.5" min="0" onchange="saveGlobalSettings(); renderCatalog();" />
+        </div>
+        <div class="mini-field">
+          <span>کارمزد درگاه / تبدیل (%):</span>
+          <input type="number" id="feePct" value="1.5" step="0.1" min="0" onchange="saveGlobalSettings(); renderCatalog();" />
+        </div>
+        <div class="mini-field">
+          <span>رند کردن قیمت به بالا:</span>
+          <select id="roundStep" style="width:120px;" onchange="saveGlobalSettings(); renderCatalog();">
+            <option value="1000">۱,۰۰۰ تومان</option>
+            <option value="5000" selected>۵,۰۰۰ تومان</option>
+            <option value="10000">۱۰,۰۰۰ تومان</option>
+          </select>
+        </div>
+        <div class="mini-field" style="color:var(--text-secondary); margin-right:auto;">
+          نرخ موثر تتر: <strong id="effectiveUsdt" style="color:var(--emerald); direction:ltr;">0</strong> تومان
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>سرویس / پلن</th>
+              <th>مدت (روز)</th>
+              <th>قیمت تمام‌شده ارزی</th>
+              <th>بهای تمام‌شده (تومان)</th>
+              <th>حاشیه سود هدف (%)</th>
+              <th>قیمت فروش پیشنهادی (تومان)</th>
+              <th>سود خالص (تومان)</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Add New Product -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">➕ افزودن سرویس جدید به کاتالوگ</div>
+      </div>
+      <form id="productForm" class="form-grid" onsubmit="addProduct(event)">
+        <div class="form-group">
+          <label>نام سرویس و پلن</label>
+          <input type="text" id="pName" placeholder="مثلاً: Surfshark VPN - 3 ماهه" required />
+        </div>
+        <div class="form-group">
+          <label>مدت اعتبار (روز)</label>
+          <input type="number" id="pDays" value="30" min="1" required />
+        </div>
+        <div class="form-group">
+          <label>ارز خرید</label>
+          <select id="pCurrency">
+            <option value="USDT">دلار / تتر (USDT)</option>
+            <option value="TRY">لیر ترکیه (TRY)</option>
+            <option value="IRT">تومان ثابت (IRT)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>هزینه خرید ارزی</label>
+          <input type="number" id="pCost" step="0.01" min="0" placeholder="مثلاً 2.5" required />
+        </div>
+        <div class="form-group">
+          <label>حاشیه سود هدف (%)</label>
+          <input type="number" id="pMargin" value="30" step="1" min="1" max="500" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">افزودن به کاتالوگ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TAB 2: CUSTOMERS & EXPIRY RADAR -->
+  <div id="tab-customers" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">➕ ثبت سفارش و اشتراک جدید</div>
+      </div>
+      <form id="customerForm" class="form-grid" onsubmit="addCustomer(event)">
+        <div class="form-group">
+          <label>نام مشتری</label>
+          <input type="text" id="cName" placeholder="مثلاً: علی رضایی" required />
+        </div>
+        <div class="form-group">
+          <label>آیدی تلگرام / شماره</label>
+          <input type="text" id="cContact" placeholder="@ali_rz" style="direction:ltr; text-align:left;" required />
+        </div>
+        <div class="form-group">
+          <label>سرویس انتخابی</label>
+          <select id="cProduct" onchange="autofillOrderPrice()" required></select>
+        </div>
+        <div class="form-group">
+          <label>تاریخ شروع</label>
+          <input type="date" id="cStartDate" required />
+        </div>
+        <div class="form-group">
+          <label>مبلغ دریافتی (تومان)</label>
+          <input type="number" id="cPaid" step="1000" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">ثبت اشتراک</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📡 لیست مشتریان و رادار تمدید</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="searchCust" placeholder="جستجو نام یا آیدی..." oninput="renderCustomers()"
+            style="background:var(--bg-input); border:1px solid var(--border-light); color:#fff; padding:7px 12px; border-radius:9px; font-size:0.84rem;" />
+          <select id="filterStatus" onchange="renderCustomers()"
+            style="background:var(--bg-input); border:1px solid var(--border-light); color:#fff; padding:7px 12px; border-radius:9px; font-size:0.84rem;">
+            <option value="all">همه وضعیت‌ها</option>
+            <option value="expiring">در آستانه انقضا (≤ ۳ روز)</option>
+            <option value="expired">منقضی شده</option>
+            <option value="active">فعال</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>مشتری</th>
+              <th>سرویس</th>
+              <th>تاریخ شروع / پایان</th>
+              <th>مانده</th>
+              <th>مبلغ پرداختی</th>
+              <th>سود معامله</th>
+              <th>عملیات سریع</th>
+            </tr>
+          </thead>
+          <tbody id="customersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ANALYTICS -->
+  <div id="tab-analytics" class="tab-panel">
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 سهم فروش و سود به تفکیک سرویس</div>
+        </div>
+        <div class="chart-box">
+          <canvas id="serviceChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🍩 وضعیت سلامت اشتراک‌ها</div>
+        </div>
+        <div class="chart-box">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: BACKUP & DATA -->
+  <div id="tab-backup" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔐 مدیریت امن داده‌ها (بدون سرور / LocalStorage)</div>
+      </div>
+      <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:18px;">
+        تمامی اطلاعات مشتریان و کاتالوگ وصل‌کار صرفاً روی مرورگر خودت ذخیره می‌شود و به هیچ سروری ارسال نمی‌گردد. برای انتقال بین لپ‌تاپ و گوشی یا نگهداری نسخه پشتیبان، از دکمه‌های زیر استفاده کن.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <button class="btn btn-primary" onclick="exportJSON()">⬇️ دانلود بک‌آپ کامل (JSON)</button>
+        <label class="btn btn-emerald" style="cursor:pointer;">
+          ⬆️ بازیابی از فایل JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        </label>
+        <button class="btn btn-ghost" onclick="exportCustomersCSV()">📊 خروجی اکسل مشتریان (CSV)</button>
+        <button class="btn btn-amber" onclick="loadDemoData()">🧪 بارگذاری دیتای نمونه</button>
+        <button class="btn btn-rose" onclick="clearAllData()">🗑️ پاکسازی کامل دیتابیس</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">پیام</div>
+
+<script>
+  const STORAGE_KEY = 'vaslkar_engine_v1';
+
+  const DEFAULT_PRODUCTS = [
+    { id: 'p1', name: 'Surfshark VPN - ۱ ماهه', days: 30, currency: 'USDT', cost: 2.2, margin: 35 },
+    { id: 'p2', name: 'Surfshark VPN - ۳ ماهه', days: 90, currency: 'USDT', cost: 5.8, margin: 32 },
+    { id: 'p3', name: 'Surfshark VPN - ۱ ساله', days: 365, currency: 'USDT', cost: 18.5, margin: 30 },
+    { id: 'p4', name: 'Windscribe Pro - ۱ ماهه', days: 30, currency: 'USDT', cost: 2.8, margin: 30 },
+    { id: 'p5', name: 'Apple Music - ۱ ماهه (ترکیه)', days: 30, currency: 'TRY', cost: 59.99, margin: 45 },
+    { id: 'p6', name: 'Apple Music - ۳ ماهه (ترکیه)', days: 90, currency: 'TRY', cost: 175, margin: 40 }
+  ];
+
+  function getTodayISO(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return d.toISOString().split('T')[0];
+  }
+
+  function createDemoCustomers() {
+    return [
+      { id: 'c1', name: 'امیرحسین کریمی', contact: '@amir_krm', productId: 'p1', productName: 'Surfshark VPN - ۱ ماهه', days: 30, startDate: getTodayISO(-28), paid: 255000, costToman: 185000 },
+      { id: 'c2', name: 'سارا محمدی', contact: '@sara_mhd', productId: 'p5', productName: 'Apple Music - ۱ ماهه (ترکیه)', days: 30, startDate: getTodayISO(-12), paid: 215000, costToman: 145000 },
+      { id: 'c3', name: 'بهنام نوری', contact: '@behnam_n', productId: 'p2', productName: 'Surfshark VPN - ۳ ماهه', days: 90, startDate: getTodayISO(-89), paid: 660000, costToman: 490000 },
+      { id: 'c4', name: 'مهراب شریفی', contact: '@mehrab_sh', productId: 'p4', productName: 'Windscribe Pro - ۱ ماهه', days: 30, startDate: getTodayISO(-34), paid: 315000, costToman: 235000 },
+      { id: 'c5', name: 'پویا احمدی', contact: '@pouya_ah', productId: 'p3', productName: 'Surfshark VPN - ۱ ساله', days: 365, startDate: getTodayISO(-40), paid: 2100000, costToman: 1560000 }
+    ];
+  }
+
+  let state = {
+    settings: { usdtRate: 82500, tryRate: 2350, fxBuffer: 2, feePct: 1.5, roundStep: 5000 },
+    products: [],
+    customers: []
+  };
+
+  let serviceChartInst = null;
+  let statusChartInst = null;
+
+  function init() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        state = JSON.parse(saved);
+      } catch (e) {
+        resetToDefaults();
+      }
+    } else {
+      resetToDefaults();
+    }
+
+    document.getElementById('usdtRate').value = state.settings.usdtRate;
+    document.getElementById('tryRate').value = state.settings.tryRate;
+    document.getElementById('fxBuffer').value = state.settings.fxBuffer;
+    document.getElementById('feePct').value = state.settings.feePct;
+    document.getElementById('roundStep').value = state.settings.roundStep;
+    document.getElementById('cStartDate').value = getTodayISO(0);
+
+    renderAll();
+    fetchLiveUSDT(true);
+  }
+
+  function resetToDefaults() {
+    state = {
+      settings: { usdtRate: 82500, tryRate: 2350, fxBuffer: 2, feePct: 1.5, roundStep: 5000 },
+      products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+      customers: createDemoCustomers()
+    };
+    saveState();
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function saveGlobalSettings() {
+    state.settings.usdtRate = Number(document.getElementById('usdtRate').value) || 80000;
+    state.settings.tryRate = Number(document.getElementById('tryRate').value) || 2300;
+    state.settings.fxBuffer = Number(document.getElementById('fxBuffer').value) || 0;
+    state.settings.feePct = Number(document.getElementById('feePct').value) || 0;
+    state.settings.roundStep = Number(document.getElementById('roundStep').value) || 5000;
+    saveState();
+  }
+
+  function onFxManualChange() {
+    saveGlobalSettings();
+    const st = document.getElementById('fxStatus');
+    st.textContent = 'نرخ دستی';
+    st.className = 'fx-status offline';
+    renderCatalog();
+    autofillOrderPrice();
+  }
+
+  async function fetchLiveUSDT(silent = false) {
+    const btn = document.getElementById('fetchFxBtn');
+    const st = document.getElementById('fxStatus');
+    btn.textContent = 'در حال دریافت...';
+    try {
+      const res = await fetch('https://api.nobitex.ir/v3/orderbook/USDTIRT');
+      if (!res.ok) throw new Error('HTTP error');
+      const data = await res.json();
+      if (data && data.lastTradePrice) {
+        const toman = Math.round(Number(data.lastTradePrice) / 10);
+        if (toman > 10000) {
+          document.getElementById('usdtRate').value = toman;
+          saveGlobalSettings();
+          st.textContent = 'آنلاین (نوبیتکس)';
+          st.className = 'fx-status';
+          renderCatalog();
+          autofillOrderPrice();
+          if (!silent) showToast(`نرخ لحظه‌ای تتر آپدیت شد: ${fmt(toman)} تومان`);
+        }
+      }
+    } catch (err) {
+      st.textContent = 'آفلاین / دستی';
+      st.className = 'fx-status offline';
+      if (!silent) showToast('دسترسی مستقیم به API مسدود بود؛ نرخ را دستی وارد کنید.');
+    } finally {
+      btn.textContent = '↻ آپدیت لحظه‌ای';
+    }
+  }
+
+  function calcProductMetrics(p) {
+    const { usdtRate, tryRate, fxBuffer, feePct, roundStep } = state.settings;
+    const effUsdt = usdtRate * (1 + fxBuffer / 100);
+    const effTry = tryRate * (1 + fxBuffer / 100);
+
+    let baseCostToman = 0;
+    if (p.currency === 'USDT') baseCostToman = p.cost * effUsdt;
+    else if (p.currency === 'TRY') baseCostToman = p.cost * effTry;
+    else baseCostToman = p.cost;
+
+    const totalCost = baseCostToman * (1 + feePct / 100);
+    const rawPrice = totalCost * (1 + p.margin / 100);
+    const finalPrice = Math.ceil(rawPrice / roundStep) * roundStep;
+    const netProfit = finalPrice - totalCost;
+    const actualMargin = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+    return { totalCost: Math.round(totalCost), finalPrice, netProfit: Math.round(netProfit), actualMargin };
+  }
+
+  function renderCatalog() {
+    const { usdtRate, fxBuffer } = state.settings;
+    const effUsdt = Math.round(usdtRate * (1 + fxBuffer / 100));
+    document.getElementById('effectiveUsdt').textContent = fmt(effUsdt);
+
+    const tbody = document.getElementById('catalogBody');
+    tbody.innerHTML = '';
+
+    const select = document.getElementById('cProduct');
+    const prevVal = select.value;
+    select.innerHTML = '';
+
+    state.products.forEach((p, idx) => {
+      const m = calcProductMetrics(p);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(p.name)}</strong></td>
+        <td><span class="pill pill-blue">${p.days} روز</span></td>
+        <td class="num">${p.cost} ${p.currency}</td>
+        <td class="num" style="color:var(--text-secondary);">${fmt(m.totalCost)}</td>
+        <td>
+          <input type="number" value="${p.margin}" min="1" max="500"
+            style="width:68px; background:var(--bg-input); border:1px solid var(--border-light); color:#fff; padding:4px 6px; border-radius:6px; text-align:center;"
+            onchange="updateProductMargin(${idx}, this.value)" /> %
+        </td>
+        <td class="num" style="color:var(--emerald); font-size:0.95rem;">${fmt(m.finalPrice)}</td>
+        <td class="num" style="color:#60a5fa;">+${fmt(m.netProfit)}</td>
+        <td>
+          <button class="btn btn-rose btn-sm" onclick="deleteProduct(${idx})">حذف</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${fmt(m.finalPrice)} ت)`;
+      select.appendChild(opt);
+    });
+
+    if (prevVal && state.products.some(p => p.id === prevVal)) select.value = prevVal;
+    autofillOrderPrice();
+  }
+
+  function updateProductMargin(idx, val) {
+    state.products[idx].margin = Number(val) || 20;
+    saveState();
+    renderCatalog();
+  }
+
+  function addProduct(e) {
+    e.preventDefault();
+    const p = {
+      id: 'p_' + Date.now(),
+      name: document.getElementById('pName').value.trim(),
+      days: Number(document.getElementById('pDays').value),
+      currency: document.getElementById('pCurrency').value,
+      cost: Number(document.getElementById('pCost').value),
+      margin: Number(document.getElementById('pMargin').value)
+    };
+    state.products.push(p);
+    saveState();
+    e.target.reset();
+    document.getElementById('pDays').value = 30;
+    document.getElementById('pMargin').value = 30;
+    renderCatalog();
+    showToast('سرویس جدید به کاتالوگ اضافه شد.');
+  }
+
+  function deleteProduct(idx) {
+    if (!confirm('این سرویس از کاتالوگ حذف شود؟')) return;
+    state.products.splice(idx, 1);
+    saveState();
+    renderCatalog();
+  }
+
+  function autofillOrderPrice() {
+    const pid = document.getElementById('cProduct').value;
+    const p = state.products.find(x => x.id === pid);
+    if (!p) return;
+    const m = calcProductMetrics(p);
+    document.getElementById('cPaid').value = m.finalPrice;
+  }
+
+  function addCustomer(e) {
+    e.preventDefault();
+    const pid = document.getElementById('cProduct').value;
+    const p = state.products.find(x => x.id === pid);
+    if (!p) return;
+    const m = calcProductMetrics(p);
+    const paid = Number(document.getElementById('cPaid').value);
+
+    state.customers.unshift({
+      id: 'c_' + Date.now(),
+      name: document.getElementById('cName').value.trim(),
+      contact: document.getElementById('cContact').value.trim(),
+      productId: p.id,
+      productName: p.name,
+      days: p.days,
+      startDate: document.getElementById('cStartDate').value,
+      paid: paid,
+      costToman: m.totalCost
+    });
+    saveState();
+    document.getElementById('cName').value = '';
+    document.getElementById('cContact').value = '';
+    renderAll();
+    showToast('اشتراک مشتری با موفقیت ثبت شد.');
+  }
+
+  function getCustomerStatus(c) {
+    const start = new Date(c.startDate + 'T00:00:00');
+    const end = new Date(start);
+    end.setDate(end.getDate() + Number(c.days));
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const diffDays = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+    let status = 'active';
+    if (diffDays < 0) status = 'expired';
+    else if (diffDays <= 3) status = 'expiring';
+    return { endDate: end.toISOString().split('T')[0], diffDays, status };
+  }
+
+  function renderCustomers() {
+    const q = (document.getElementById('searchCust').value || '').toLowerCase();
+    const filter = document.getElementById('filterStatus').value;
+    const tbody = document.getElementById('customersBody');
+    tbody.innerHTML = '';
+
+    const enriched = state.customers.map(c => ({ ...c, ...getCustomerStatus(c) }))
+      .sort((a, b) => a.diffDays - b.diffDays);
+
+    enriched.filter(c => {
+      const matchText = c.name.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q) || c.productName.toLowerCase().includes(q);
+      const matchStatus = filter === 'all' || c.status === filter;
+      return matchText && matchStatus;
+    }).forEach(c => {
+      const profit = c.paid - (c.costToman || 0);
+      let badge = '';
+      if (c.status === 'expired') badge = `<span class="pill pill-red">منقضی (${Math.abs(c.diffDays)} روز پیش)</span>`;
+      else if (c.status === 'expiring') badge = `<span class="pill pill-amber">${c.diffDays === 0 ? 'امروز!' : c.diffDays + ' روز مانده'}</span>`;
+      else badge = `<span class="pill pill-green">${c.diffDays} روز مانده</span>`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <strong>${escapeHtml(c.name)}</strong><br/>
+          <span style="font-size:0.76rem; color:var(--text-secondary); direction:ltr; display:inline-block;">${escapeHtml(c.contact)}</span>
+        </td>
+        <td>${escapeHtml(c.productName)}</td>
+        <td style="font-size:0.8rem; color:var(--text-secondary); direction:ltr; text-align:right;">
+          ${c.startDate} → <strong style="color:var(--text-primary);">${c.endDate}</strong>
+        </td>
+        <td>${badge}</td>
+        <td class="num">${fmt(c.paid)}</td>
+        <td class="num" style="color:${profit >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${profit >= 0 ? '+' : ''}${fmt(profit)}</td>
+        <td>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-amber btn-sm" onclick="copyRenewalMessage('${c.id}')" title="کپی متن پیام تمدید">💬 پیام تمدید</button>
+            <button class="btn btn-emerald btn-sm" onclick="quickRenew('${c.id}')" title="تمدید از امروز">↻ تمدید</button>
+            <button class="btn btn-rose btn-sm" onclick="deleteCustomer('${c.id}')">✕</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function copyRenewalMessage(cid) {
+    const c = state.customers.find(x => x.id === cid);
+    if (!c) return;
+    const st = getCustomerStatus(c);
+    const prod = state.products.find(p => p.id === c.productId);
+    const currentPrice = prod ? calcProductMetrics(prod).finalPrice : c.paid;
+
+    const statusLine = st.diffDays < 0
+      ? `اشتراک «${c.productName}» شما به پایان رسیده است.`
+      : `تنها ${st.diffDays === 0 ? 'امروز' : st.diffDays + ' روز'} تا پایان اشتراک «${c.productName}» شما باقی مانده است.`;
+
+    const msg = `سلام ${c.name} عزیز 🌹\n${statusLine}\n\n💳 هزینه تمدید با تعرفه امروز: ${fmt(currentPrice)} تومان\nدر صورت تمایل به تمدید بدون قطعی، همینجا پیام بدید تا براتون فعال کنم.\n\n⚡ تیم پشتیبانی وصل‌کار (VASLKAR)`;
+    navigator.clipboard.writeText(msg).then(() => showToast('متن پیام تمدید در کلیپ‌بورد کپی شد!'));
+  }
+
+  function quickRenew(cid) {
+    const c = state.customers.find(x => x.id === cid);
+    if (!c) return;
+    const prod = state.products.find(p => p.id === c.productId);
+    const m = prod ? calcProductMetrics(prod) : { finalPrice: c.paid, totalCost: c.costToman };
+    if (!confirm(`تمدید اشتراک ${c.name} برای ${c.days} روز جدید با مبلغ ${fmt(m.finalPrice)} تومان؟`)) return;
+
+    // Archive old as renewed or log a new order entry for accurate revenue tracking
+    state.customers.unshift({
+      id: 'c_' + Date.now(),
+      name: c.name,
+      contact: c.contact,
+      productId: c.productId,
+      productName: c.productName,
+      days: c.days,
+      startDate: getTodayISO(0),
+      paid: m.finalPrice,
+      costToman: m.totalCost
+    });
+    // Remove expired duplicate if user prefers clean active list
+    state.customers = state.customers.filter(x => x.id !== cid);
+    saveState();
+    renderAll();
+    showToast('اشتراک با موفقیت تمدید و در حسابداری ثبت شد.');
+  }
+
+  function deleteCustomer(cid) {
+    if (!confirm('این مشتری حذف شود؟')) return;
+    state.customers = state.customers.filter(x => x.id !== cid);
+    saveState();
+    renderAll();
+  }
+
+  function copyTelegramPriceList() {
+    let text = `⚡ لیست قیمت به‌روز اشتراک‌های وصل‌کار (VASLKAR)\n📅 تاریخ: ${new Date().toLocaleDateString('fa-IR')}\n\n`;
+    state.products.forEach(p => {
+      const m = calcProductMetrics(p);
+      text += `🔹 ${p.name}: ${fmt(m.finalPrice)} تومان\n`;
+    });
+    text += `\n✅ تحویل فوری + ضمانت کامل طول دوره\n📩 جهت سفارش پیام دهید.`;
+    navigator.clipboard.writeText(text).then(() => showToast('لیست قیمت تلگرام کپی شد!'));
+  }
+
+  function renderKPIsAndCharts() {
+    let totalRev = 0, totalProfit = 0, expiring = 0, expired = 0, active = 0;
+    const serviceMap = {};
+
+    state.customers.forEach(c => {
+      const st = getCustomerStatus(c);
+      const profit = c.paid - (c.costToman || 0);
+      totalRev += c.paid;
+      totalProfit += profit;
+
+      if (st.status === 'expired') expired++;
+      else if (st.status === 'expiring') expiring++;
+      else active++;
+
+      const baseName = c.productName.split('-')[0].trim();
+      if (!serviceMap[baseName]) serviceMap[baseName] = { rev: 0, profit: 0 };
+      serviceMap[baseName].rev += c.paid;
+      serviceMap[baseName].profit += profit;
+    });
+
+    const avgMargin = totalRev > 0 ? ((totalProfit / (totalRev - totalProfit)) * 100) : 0;
+
+    document.getElementById('kpiRevenue').textContent = fmt(totalRev);
+    document.getElementById('kpiOrdersCount').textContent = `${state.customers.length} اشتراک ثبت شده`;
+    document.getElementById('kpiProfit').textContent = fmt(totalProfit);
+    document.getElementById('kpiAvgMargin').textContent = `میانگین حاشیه سود: ${avgMargin.toFixed(1)}%`;
+    document.getElementById('kpiExpiring').textContent = expiring;
+    document.getElementById('kpiExpired').textContent = expired;
+
+    const badge = document.getElementById('expiringBadge');
+    if (expiring + expired > 0) {
+      badge.style.display = 'inline-block';
+      badge.textContent = expiring + expired;
+    } else {
+      badge.style.display = 'none';
+    }
+
+    // Charts
+    const labels = Object.keys(serviceMap);
+    const revs = labels.map(l => serviceMap[l].rev);
+    const profs = labels.map(l => serviceMap[l].profit);
+
+    if (serviceChartInst) serviceChartInst.destroy();
+    serviceChartInst = new Chart(document.getElementById('serviceChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'فروش (تومان)', data: revs, backgroundColor: 'rgba(59, 130, 246, 0.7)', borderRadius: 6 },
+          { label: 'سود خالص (تومان)', data: profs, backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 6 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { family: 'Vazirmatn' } } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8', font: { family: 'Vazirmatn' } }, grid: { color: '#1f2937' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#1f2937' } }
+        }
+      }
+    });
+
+    if (statusChartInst) statusChartInst.destroy();
+    statusChartInst = new Chart(document.getElementById('statusChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['فعال', 'در آستانه انقضا', 'منقضی شده'],
+        datasets: [{
+          data: [active, expiring, expired],
+          backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Vazirmatn' } } } }
+      }
+    });
+  }
+
+  function renderAll() {
+    renderCatalog();
+    renderCustomers();
+    renderKPIsAndCharts();
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    if (id === 'analytics') renderKPIsAndCharts();
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    downloadBlob(blob, `vaslkar-backup-${getTodayISO(0)}.json`);
+  }
+
+  function importJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed.products && parsed.customers) {
+          state = parsed;
+          saveState();
+          init();
+          showToast('بک‌آپ با موفقیت بازیابی شد!');
+        }
+      } catch (err) {
+        showToast('فایل JSON نامعتبر است.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function exportCustomersCSV() {
+    let csv = '\uFEFFنام مشتری,آیدی تلگرام,سرویس,تاریخ شروع,مدت (روز),مبلغ پرداختی,هزینه تمام شده,سود خالص\n';
+    state.customers.forEach(c => {
+      csv += `"${c.name}","${c.contact}","${c.productName}",${c.startDate},${c.days},${c.paid},${c.costToman},${c.paid - c.costToman}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    downloadBlob(blob, `vaslkar-customers-${getTodayISO(0)}.csv`);
+  }
+
+  function loadDemoData() {
+    resetToDefaults();
+    init();
+    showToast('دیتای نمونه بارگذاری شد.');
+  }
+
+  function clearAllData() {
+    if (!confirm('تمامی مشتریان پاک شوند؟ (کاتالوگ حفظ می‌شود)')) return;
+    state.customers = [];
+    saveState();
+    renderAll();
+    showToast('لیست مشتریان پاکسازی شد.');
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
+
+  function fmt(n) { return Math.round(n || 0).toLocaleString('en-US'); }
+  function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  init();
+</script>
+</body>
+</html>
