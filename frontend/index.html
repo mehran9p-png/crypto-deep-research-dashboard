@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد جامع کریپتو | ETF، نهنگ‌ها و بریفینگ صبحگاهی</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>داشبورد جامع کریپتو</h1>
+      <span class="subtitle">پایش لحظه‌ای بازار، جریان ETFهای اسپات، رادار نهنگ‌ها و بریفینگ صبحگاهی</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="sync-meta">
+        <span>آخرین همگام‌سازی:</span>
+        <strong id="last-sync-text">در انتظار داده...</strong>
+      </div>
+      <button id="refresh-btn" type="button" class="btn-primary">
+        بروزرسانی الآن
+      </button>
+    </div>
+  </header>
+
+  <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+  <main class="container">
+    <!-- بخش ۱: کارت‌های قیمت و نمای کلی بازار -->
+    <section class="section">
+      <div class="section-header">
+        <h2>نبض بازار و قیمت دارایی‌ها</h2>
+        <span id="market-source-badge" class="badge">منبع: در حال دریافت</span>
+      </div>
+      <div class="kpi-grid">
+        <article class="card kpi-card" id="btc-card">
+          <div class="card-top">
+            <span class="asset-title">بیت‌کوین (BTC)</span>
+            <span id="btc-change" class="change-pill neutral">0.00%</span>
+          </div>
+          <div id="btc-price" class="kpi-value">$0.00</div>
+          <div class="kpi-sub">
+            <span>حجم ۲۴ساعته: <strong id="btc-volume">-</strong></span>
+            <span>ارزش بازار: <strong id="btc-mcap">-</strong></span>
+          </div>
+        </article>
+
+        <article class="card kpi-card" id="eth-card">
+          <div class="card-top">
+            <span class="asset-title">اتریوم (ETH)</span>
+            <span id="eth-change" class="change-pill neutral">0.00%</span>
+          </div>
+          <div id="eth-price" class="kpi-value">$0.00</div>
+          <div class="kpi-sub">
+            <span>حجم ۲۴ساعته: <strong id="eth-volume">-</strong></span>
+            <span>ارزش بازار: <strong id="eth-mcap">-</strong></span>
+          </div>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="card-top">
+            <span class="asset-title">دامیننس و خلاصه ETF</span>
+            <span id="etf-status-badge" class="badge">وضعیت: -</span>
+          </div>
+          <div id="btc-dominance" class="kpi-value">BTC Dom: -%</div>
+          <div class="kpi-sub">
+            <span>ETF بیت‌کوین: <strong id="overview-btc-etf">-</strong></span>
+            <span>ETF اتریوم: <strong id="overview-eth-etf">-</strong></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش ۲: بریفینگ صبحگاهی فارسی -->
+    <section class="section">
+      <div class="section-header">
+        <h2>بریفینگ صبحگاهی فارسی</h2>
+        <span id="briefing-date-badge" class="badge">تاریخ: -</span>
+      </div>
+      <article class="card briefing-card" id="briefing-container">
+        <p class="muted">در حال بارگذاری بریفینگ صبحگاهی...</p>
+      </article>
+    </section>
+
+    <!-- بخش ۳: جریان سرمایه ETFهای اسپات -->
+    <section class="section">
+      <div class="section-header">
+        <h2>جریان روزانه ETFهای اسپات آمریکا</h2>
+        <div class="controls-row">
+          <div class="segmented-group" role="group" aria-label="انتخاب دارایی ETF">
+            <button type="button" class="seg-btn active" data-etf-asset="BTC">بیت‌کوین (BTC)</button>
+            <button type="button" class="seg-btn" data-etf-asset="ETH">اتریوم (ETH)</button>
+          </div>
+          <select id="etf-days-select" class="select-input" aria-label="تعداد روز">
+            <option value="7" selected>۷ روز اخیر</option>
+            <option value="14">۱۴ روز اخیر</option>
+            <option value="30">۳۰ روز اخیر</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="etf-layout">
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3 id="etf-chart-title">خالص جریان روزانه ETFهای اسپات BTC (میلیون دلار)</h3>
+              <p id="etf-latest-meta" class="muted small-text">تاریخ آخرین داده: - | منبع: -</p>
+            </div>
+            <strong id="etf-latest-total" class="flow-total neutral">0.00M$</strong>
+          </div>
+          <div id="etf-bar-chart" class="bar-chart"></div>
+        </article>
+
+        <article class="card">
+          <h3>تفکیک صندوق‌ها در آخرین جلسه</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>صندوق</th>
+                  <th>جریان خالص (M$)</th>
+                  <th>وضعیت</th>
+                </tr>
+              </thead>
+              <tbody id="etf-funds-tbody">
+                <tr><td colspan="3" class="muted">در حال دریافت اطلاعات...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش ۴: جدول ۸ ولت بزرگ نهنگ‌ها -->
+    <section class="section">
+      <div class="section-header">
+        <h2>رادار ۸ ولت نهنگ بیت‌کوین و اتریوم</h2>
+        <span class="badge">همراه با تراکنش‌های اخیر</span>
+      </div>
+      <article class="card">
+        <div class="table-wrap">
+          <table class="data-table whales-table">
+            <thead>
+              <tr>
+                <th>شبکه</th>
+                <th>عنوان و دسته‌بندی</th>
+                <th>آدرس ولت</th>
+                <th>موجودی کوین</th>
+                <th>ارزش تقریبی (USD)</th>
+                <th>تراکنش‌های اخیر</th>
+              </tr>
+            </thead>
+            <tbody id="whales-tbody">
+              <tr><td colspan="6" class="muted">در حال دریافت اطلاعات ولت‌ها...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- بخش ۵: فید اخبار کریپتو -->
+    <section class="section">
+      <div class="section-header">
+        <h2>آخرین اخبار برگزیده بازار</h2>
+        <span class="badge">مرتب‌شده بر اساس اهمیت</span>
+      </div>
+      <div id="news-list" class="news-grid">
+        <article class="card"><p class="muted">در حال بارگذاری اخبار...</p></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
