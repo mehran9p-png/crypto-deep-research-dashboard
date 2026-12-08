@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="راهنمای لایو بازار — اندیکاتور و سیگنال زنده بر اساس سیستم معاملاتی «مسیر یادگیری ترید از صفر تا حرفه‌ای»" />
+<title>راهنمای لایو بازار | سیستم معاملاتی مسیر ترید</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b101b; --card:#121929; --elev:#192236; --input:#0e1524;
+  --border:#25324d; --border2:#33466b;
+  --text:#f1f5f9; --text2:#cbd5e1; --muted:#94a3b8;
+  --cyan:#38bdf8; --pos:#10b981; --pos-bg:rgba(16,185,129,.14);
+  --neg:#ef4444; --neg-bg:rgba(239,68,68,.14);
+  --warn:#f59e0b; --warn-bg:rgba(245,158,11,.15);
+  --info-bg:rgba(56,189,248,.14);
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 1rem}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.text-pos{color:var(--pos)} .text-neg{color:var(--neg)} .text-warn{color:var(--warn)}
+.num-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+.top-header{position:sticky;top:0;z-index:50;background:rgba(11,16,27,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand-block{display:flex;align-items:center;gap:.75rem}
+.brand-badge{width:42px;height:42px;border-radius:var(--r-md);background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.brand-title{margin:0;font-size:1.2rem;font-weight:800}
+.brand-subtitle{margin:0;font-size:.8rem;color:var(--muted)}
+.header-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.status-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--elev);border:1px solid var(--border);border-radius:999px;padding:.35rem .8rem;font-size:.82rem;color:var(--text2)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.status-dot.ok{background:var(--pos);box-shadow:0 0 8px var(--pos)}
+.status-dot.err{background:var(--neg)}
+.countdown-box{font-size:.84rem;color:var(--text2);background:var(--elev);border:1px solid var(--border);border-radius:var(--r-sm);padding:.35rem .7rem}
+.btn{font-family:inherit;font-size:.86rem;font-weight:600;border:1px solid transparent;border-radius:var(--r-sm);padding:.48rem .95rem;cursor:pointer}
+.btn:focus-visible,.seg-btn:focus-visible,.text-input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:#0284c7;color:#fff}
+.btn-primary:hover:not(:disabled){background:#0369a1}
+.main-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;padding-top:1.25rem;padding-bottom:2.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.25rem;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.section-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.section-title{margin:0;font-size:1.08rem;font-weight:700}
+.section-meta{margin:.2rem 0 0;font-size:.8rem;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.badge-success{background:var(--pos-bg);color:var(--pos)}
+.badge-danger{background:var(--neg-bg);color:var(--neg)}
+.badge-warning{background:var(--warn-bg);color:var(--warn)}
+.badge-info{background:var(--info-bg);color:var(--cyan)}
+.badge-group{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.alert-box{border-radius:var(--r-sm);padding:.75rem 1rem;margin-bottom:1rem;font-size:.88rem;border:1px solid transparent}
+.alert-error{background:var(--neg-bg);border-color:rgba(239,68,68,.45);color:#fecaca}
+.alert-warning{background:var(--warn-bg);border-color:rgba(245,158,11,.45);color:#fde68a}
+.segmented-control{display:inline-flex;background:var(--input);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px}
+.seg-btn{font-family:inherit;font-size:.82rem;font-weight:600;background:transparent;border:none;color:var(--muted);padding:.35rem .75rem;border-radius:6px;cursor:pointer}
+.seg-btn.active{background:#0284c7;color:#fff}
+.controls-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.signal-hero{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:900px){.signal-hero{grid-template-columns:1.4fr 1fr}}
+.signal-box{background:var(--elev);border:1px solid var(--border);border-radius:var(--r-md);padding:1.1rem 1.25rem}
+.signal-badge-big{font-size:1.5rem;font-weight:800;padding:.4rem 1.1rem;border-radius:var(--r-md);display:inline-block}
+.signal-long{background:var(--pos-bg);color:var(--pos);border:1px solid rgba(16,185,129,.5)}
+.signal-short{background:var(--neg-bg);color:var(--neg);border:1px solid rgba(239,68,68,.5)}
+.signal-none{background:var(--warn-bg);color:var(--warn);border:1px solid rgba(245,158,11,.5)}
+.signal-reasons{margin:.8rem 0 0;padding-right:1.2rem;display:flex;flex-direction:column;gap:.4rem;font-size:.9rem}
+.price-big{font-size:2rem;font-weight:800;margin:.2rem 0}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+.metric{background:var(--elev);border:1px solid var(--border);border-radius:var(--r-md);padding:.75rem .9rem}
+.metric-label{display:block;color:var(--muted);font-size:.75rem}
+.metric-value{font-size:1.05rem;font-weight:700}
+.metric-sub{font-size:.78rem;color:var(--muted)}
+.gauge-bar{height:8px;border-radius:4px;background:var(--input);overflow:hidden;margin-top:.4rem}
+.gauge-fill{height:100%;border-radius:4px}
+canvas.chart{width:100%;height:320px;display:block;background:var(--input);border:1px solid var(--border);border-radius:var(--r-md)}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--text2);margin-top:.5rem}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-left:.3rem}
+.table-wrapper{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-md)}
+.data-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px}
+.data-table th,.data-table td{padding:.65rem .8rem;text-align:right;border-bottom:1px solid var(--border);vertical-align:top}
+.data-table thead th{background:var(--elev);color:var(--text2);font-weight:700;font-size:.8rem;white-space:nowrap}
+.data-table tbody tr:last-child td{border-bottom:none}
+.check-item{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.check-item:last-child{border-bottom:none}
+.check-ico{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
+.check-pass{background:var(--pos-bg);color:var(--pos)}
+.check-fail{background:var(--neg-bg);color:var(--neg)}
+.check-na{background:var(--info-bg);color:var(--cyan)}
+.check-warn{background:var(--warn-bg);color:var(--warn)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin-bottom:1rem}
+.field label{display:block;font-size:.8rem;color:var(--text2);margin-bottom:.25rem}
+.text-input{width:100%;font-family:inherit;font-size:.9rem;background:var(--input);color:var(--text);border:1px solid var(--border2);border-radius:var(--r-sm);padding:.5rem .7rem}
+details.rule{border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem 1rem;margin-bottom:.6rem;background:var(--elev)}
+details.rule summary{cursor:pointer;font-weight:700;font-size:.95rem}
+details.rule .rule-body{font-size:.88rem;color:var(--text2);margin-top:.5rem}
+details.rule ul{margin:.4rem 0;padding-right:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.empty-state{padding:1.5rem 1rem;text-align:center;color:var(--muted);font-size:.9rem}
+.site-footer{border-top:1px solid var(--border);padding:1.25rem 0 2rem;font-size:.8rem;color:var(--text2)}
+.footer-inner{display:flex;flex-direction:column;gap:.35rem}
+.footer-inner p{margin:0}
+@media(max-width:768px){.header-inner{flex-direction:column;align-items:stretch}.header-controls{justify-content:space-between}.card{padding:1rem}.price-big{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="container header-inner">
+    <div class="brand-block">
+      <div class="brand-badge" aria-hidden="true">📈</div>
+      <div>
+        <h1 class="brand-title">راهنمای لایو بازار</h1>
+        <p class="brand-subtitle">اندیکاتور و سیگنال زنده بر اساس سیستم معاملاتی «مسیر یادگیری ترید از صفر تا حرفه‌ای»</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="status-pill" id="global-status-pill" aria-live="polite">
+        <span class="status-dot" id="global-status-dot"></span>
+        <span id="global-status-text">در حال دریافت داده‌های زنده...</span>
+      </div>
+      <div class="countdown-box">بروزرسانی خودکار: <strong class="num-ltr" id="auto-refresh-timer">30s</strong></div>
+      <button type="button" id="manual-refresh-btn" class="btn btn-primary" aria-label="بروزرسانی الآن">بروزرسانی الآن</button>
+    </div>
+  </div>
+</header>
+
+<main class="container main-grid">
+
+  <!-- انتخاب نماد و تایم‌فریم -->
+  <section class="card" aria-labelledby="heading-market">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-market" class="section-title">بازار زنده</h2>
+        <p class="section-meta" id="market-meta">منبع قیمت و کندل: Binance Spot API (در صورت مسدود بودن، Binance US) — دامیننس: CoinGecko — اوپن اینترست و فاندینگ: Binance Futures API</p>
+      </div>
+      <div class="controls-row">
+        <div class="segmented-control" role="group" aria-label="انتخاب نماد">
+          <button type="button" class="seg-btn active" data-symbol="BTCUSDT">BTC</button>
+          <button type="button" class="seg-btn" data-symbol="ETHUSDT">ETH</button>
+          <button type="button" class="seg-btn" data-symbol="SOLUSDT">SOL</button>
+        </div>
+        <div class="segmented-control" role="group" aria-label="انتخاب تایم‌فریم">
+          <button type="button" class="seg-btn" data-tf="15m">۱۵ دقیقه</button>
+          <button type="button" class="seg-btn active" data-tf="1h">۱ ساعته</button>
+          <button type="button" class="seg-btn" data-tf="4h">۴ ساعته</button>
+          <button type="button" class="seg-btn" data-tf="1d">روزانه</button>
+        </div>
+      </div>
+    </div>
+    <div id="market-error" class="alert-box alert-error hidden" role="alert"></div>
+    <div class="signal-hero">
+      <div class="signal-box">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem">
+          <span class="muted" id="symbol-label">BTCUSDT</span>
+          <span class="badge badge-info num-ltr" id="tf-label">1h</span>
+        </div>
+        <div class="price-big num-ltr" id="price-value">—</div>
+        <div id="price-change" class="muted">—</div>
+        <div style="margin-top:1rem"><span id="signal-badge" class="signal-badge-big signal-none">در حال تحلیل...</span></div>
+        <div style="margin-top:.5rem;font-size:.9rem" id="signal-score-line">—</div>
+        <ul class="signal-reasons" id="signal-reasons"></ul>
+      </div>
+      <div class="signal-box">
+        <strong>وضعیت کلی بازار (BTC)</strong>
+        <div class="metric-grid" style="margin-top:.75rem">
+          <div class="metric"><span class="metric-label">روند ۴ ساعته</span><div class="metric-value" id="btc-trend-4h">—</div></div>
+          <div class="metric"><span class="metric-label">روند روزانه</span><div class="metric-value" id="btc-trend-1d">—</div></div>
+          <div class="metric"><span class="metric-label">دامیننس بیت‌کوین</span><div class="metric-value num-ltr" id="btc-dom">—</div></div>
+          <div class="metric"><span class="metric-label">دامیننس تتر</span><div class="metric-value num-ltr" id="usdt-dom">—</div></div>
+          <div class="metric"><span class="metric-label">اوپن اینترست BTC</span><div class="metric-value num-ltr" id="oi-value">—</div></div>
+          <div class="metric"><span class="metric-label">فاندینگ ریت BTC</span><div class="metric-value num-ltr" id="funding-value">—</div></div>
+          <div class="metric"><span class="metric-label">لانگ / شورت (اکانت‌ها)</span><div class="metric-value num-ltr" id="ls-ratio">—</div></div>
+          <div class="metric"><span class="metric-label">سلامت روند</span><div class="metric-value" id="trend-health">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- چارت کندل -->
+  <section class="card" aria-labelledby="heading-chart">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-chart" class="section-title">چارت کندل با SMA و بولینگر و سطوح</h2>
+        <p class="section-meta">نمودار لگاریتمی نیست — برای تحلیل روند طبق سیستم، چارت باید لگاریتمی باشد؛ مقیاس نمایش در اینجا خطی است.</p>
+      </div>
+      <span class="badge badge-info">۱۲۰ کندل اخیر</span>
+    </div>
+    <canvas id="price-chart" class="chart" width="1100" height="320" aria-label="نمودار کندل قیمت"></canvas>
+    <div class="legend">
+      <span><i style="background:#38bdf8"></i>SMA 7</span>
+      <span><i style="background:#f59e0b"></i>SMA 25</span>
+      <span><i style="background:#a78bfa"></i>SMA 99</span>
+      <span><i style="background:#64748b"></i>بولینگر ±۲</span>
+      <span><i style="background:#ef4444"></i>مقاومت</span>
+      <span><i style="background:#10b981"></i>حمایت</span>
+    </div>
+  </section>
+
+  <!-- اندیکاتورها -->
+  <section class="card" aria-labelledby="heading-ind">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-ind" class="section-title">اندیکاتورها و ساختار بازار</h2>
+        <p class="section-meta">RSI دوره ۱۴ — ADX — سه مووینگ ۷/۲۵/۹۹ — بولینگر ۲۰ — واگرایی حجم — ساختار HH/HL</p>
+      </div>
+    </div>
+    <div class="metric-grid" id="indicators-grid"></div>
+    <div style="margin-top:1rem">
+      <strong>ستاپ‌های کندلی شناسایی‌شده در کندل‌های اخیر</strong>
+      <div id="setups-list" style="margin-top:.5rem;font-size:.9rem">—</div>
+    </div>
+  </section>
+
+  <!-- چک‌لیست -->
+  <section class="card" aria-labelledby="heading-check">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-check" class="section-title">چک‌لیست ۱۰ مرحله‌ای پیش از معامله</h2>
+        <p class="section-meta">بر اساس چک‌لیست سیستم — مواردی که داده زنده ندارند با «—» مشخص شده‌اند و باید دستی بررسی شوند</p>
+      </div>
+      <span class="badge badge-info" id="checklist-score">۰ / ۱۰</span>
+    </div>
+    <div id="checklist"></div>
+  </section>
+
+  <!-- اوردر بوک -->
+  <section class="card" aria-labelledby="heading-ob">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-ob" class="section-title">اوردر بوک — دیوارهای خرید و فروش (Binance)</h2>
+        <p class="section-meta">یادآوری سیستم: حدود ۳۰٪ دیوارهای سنگین ممکن است فیک باشند؛ اوردر بوک ابزار سیگنال مستقل نیست، ابزار بهینه‌سازی ورود، استاپ و تارگت است.</p>
+      </div>
+    </div>
+    <div class="metric-grid" id="orderbook-grid"></div>
+  </section>
+
+  <!-- ماشین‌حساب ریسک -->
+  <section class="card" aria-labelledby="heading-risk">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-risk" class="section-title">ماشین‌حساب ریسک و حجم پوزیشن</h2>
+        <p class="section-meta">فرمول سیستم: کل سرمایه × درصد ریسک = سایز پوزیشن (مارجین) × لوریج × درصد استاپ‌لاس — سایز نهایی ۳٪ کمتر به‌خاطر کارمزد</p>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="calc-capital">کل سرمایه (USDT)</label><input id="calc-capital" class="text-input num-ltr" type="number" value="1000" min="0" /></div>
+      <div class="field"><label for="calc-risk">درصد ریسک معامله (٪)</label><input id="calc-risk" class="text-input num-ltr" type="number" value="0.5" min="0" max="1" step="0.05" /></div>
+      <div class="field"><label for="calc-lev">لوریج</label><input id="calc-lev" class="text-input num-ltr" type="number" value="10" min="1" max="125" /></div>
+      <div class="field"><label for="calc-sl">استاپ‌لاس تکنیکالی (٪)</label><input id="calc-sl" class="text-input num-ltr" type="number" value="2" min="0.1" step="0.1" /></div>
+      <div class="field"><label for="calc-loss-today">ضرر امروز تا اینجا (٪ از سرمایه)</label><input id="calc-loss-today" class="text-input num-ltr" type="number" value="0" min="0" step="0.1" /></div>
+    </div>
+    <div id="calc-result" style="font-size:.92rem"></div>
+    <div id="calc-warnings" style="margin-top:.5rem"></div>
+  </section>
+
+  <!-- ماشین‌حساب R:R -->
+  <section class="card" aria-labelledby="heading-rr">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-rr" class="section-title">ماشین‌حساب ریوارد به ریسک (R:R)</h2>
+        <p class="section-meta">حداقل مجاز سیستم: R:R برابر ۲ — کمتر از آن معامله وتو می‌شود</p>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="rr-entry">قیمت ورود</label><input id="rr-entry" class="text-input num-ltr" type="number" min="0" step="any" /></div>
+      <div class="field"><label for="rr-sl">حد ضرر</label><input id="rr-sl" class="text-input num-ltr" type="number" min="0" step="any" /></div>
+      <div class="field"><label for="rr-tp">حد سود (تارگت)</label><input id="rr-tp" class="text-input num-ltr" type="number" min="0" step="any" /></div>
+    </div>
+    <div id="rr-result" style="font-size:.95rem">قیمت ورود، حد ضرر و تارگت را وارد کنید.</div>
+  </section>
+
+  <!-- دفترچه قوانین -->
+  <section class="card" aria-labelledby="heading-rules">
+    <div class="section-header">
+      <div>
+        <h2 id="heading-rules" class="section-title">دفترچه قوانین سیستم (خلاصه استخراج‌شده از نوت‌بوک)</h2>
+        <p class="section-meta">منبع: نوت‌بوک «مسیر یادگیری ترید از صفر تا حرفه‌ای» — استخراج‌شده از طریق جمینای — مواردی که در منابع مشخص نشده بود، همان‌طور مشخص شده‌اند</p>
+      </div>
+    </div>
+    <div id="rulebook"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>راهنمای لایو بازار — ابزار آموزشی بر اساس سیستم معاملاتی «مسیر یادگیری ترید از صفر تا حرفه‌ای». این ابزار توصیه مالی نیست و سیگنال‌های آن تضمینی ندارند؛ تصمیم نهایی با خودتان است.</p>
+    <p class="muted">داده‌های زنده: Binance Spot/Futures API و CoinGecko — بدون کلید، مستقیم از مرورگر شما. در صورت محدودیت شبکه یا فیلتر، وضعیت واقعی هر بخش گزارش می‌شود.</p>
+  </div>
+</footer>
+<script>
+"use strict";
+/* راهنمای لایو بازار — پیاده‌سازی زنده سیستم معاملاتی «مسیر یادگیری ترید از صفر تا حرفه‌ای»
+   داده‌ها: Binance Spot (کندل/قیمت/اوردر بوک)، Binance Futures (OI/فاندینگ/لانگ‌شورت)، CoinGecko (دامیننس).
+   همه محاسبات در مرورگر انجام می‌شود؛ هیچ داده‌ای به سرور دیگری فرستاده نمی‌شود. */
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const state = {
+  symbol: "BTCUSDT",
+  tf: "1h",
+  candles: [],        // کندل‌های نماد انتخابی در تایم‌فریم انتخابی
+  btcCandles4h: [],
+  btcCandles1d: [],
+  ticker: null,
+  global: null,       // CoinGecko global
+  oi: null, funding: null, lsRatio: null, depth: null,
+  analysis: null,
+  lastUpdate: null,
+  refreshTimer: 30,
+  refreshing: false,
+};
+const FA = new Intl.NumberFormat("fa-IR");
+const FA2 = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 });
+const EN2 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const fmtFa = (n, d = 2) => (n === null || n === undefined || Number.isNaN(n)) ? "—" : new Intl.NumberFormat("fa-IR", { maximumFractionDigits: d }).format(n);
+const fmtPrice = (n) => (n === null || n === undefined || Number.isNaN(n)) ? "—" : EN2.format(n);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+function setHtml(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+async function fetchJson(url, timeoutMs = 12000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+/* ---------- دریافت داده ---------- */
+/* بایننس اصلی در بعضی موقعیت‌ها مسدود است؛ اگر api.binance.com جواب نداد، api.binance.us را امتحان می‌کنیم */
+async function binanceSpot(path) {
+  try { return await fetchJson("https://api.binance.com" + path); }
+  catch (e) { return await fetchJson("https://api.binance.us" + path); }
+}
+async function loadMarket() {
+  const sym = state.symbol, tf = state.tf;
+  const klinesUrl = `/api/v3/klines?symbol=${sym}&interval=${tf}&limit=250`;
+  const tickerUrl = `/api/v3/ticker/24hr?symbol=${sym}`;
+  const [klines, ticker] = await Promise.all([binanceSpot(klinesUrl), binanceSpot(tickerUrl)]);
+  state.candles = klines.map((k) => ({
+    t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5],
+    qv: +k[7], trades: +k[8],
+  }));
+  state.ticker = ticker;
+  // کندل‌های BTC برای تایم‌های بالاتر (روند HWC/MWC)
+  const [b4, b1] = await Promise.all([
+    binanceSpot("/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=120"),
+    binanceSpot("/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=120"),
+  ]);
+  state.btcCandles4h = b4.map((k) => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }));
+  state.btcCandles1d = b1.map((k) => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }));
+}
+
+async function loadGlobal() {
+  try {
+    const g = await fetchJson("https://api.coingecko.com/api/v3/global", 15000);
+    state.global = g.data;
+  } catch (e) { state.global = null; }
+}
+
+async function loadFutures() {
+  const sym = state.symbol;
+  const results = await Promise.allSettled([
+    fetchJson(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${sym}`),
+    fetchJson(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${sym}&limit=1`),
+    fetchJson(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`),
+    binanceSpot(`/api/v3/depth?symbol=${sym}&limit=20`),
+  ]);
+  state.oi = results[0].status === "fulfilled" ? results[0].value : null;
+  state.funding = results[1].status === "fulfilled" ? results[1].value : null;
+  state.lsRatio = results[2].status === "fulfilled" ? results[2].value : null;
+  state.depth = results[3].status === "fulfilled" ? results[3].value : null;
+}
+
+/* ---------- اندیکاتورها ---------- */
+function sma(values, period) {
+  const out = new Array(values.length).fill(null);
+  let sum = 0;
+  for (let i = 0; i < values.length; i++) {
+    sum += values[i];
+    if (i >= period) sum -= values[i - period];
+    if (i >= period - 1) out[i] = sum / period;
+  }
+  return out;
+}
+function ema(values, period) {
+  const out = new Array(values.length).fill(null);
+  const k = 2 / (period + 1);
+  let prev = null;
+  for (let i = 0; i < values.length; i++) {
+    if (i < period - 1) continue;
+    if (prev === null) {
+      let s = 0; for (let j = i - period + 1; j <= i; j++) s += values[j];
+      prev = s / period;
+    } else prev = values[i] * k + prev * (1 - k);
+    out[i] = prev;
+  }
+  return out;
+}
+function rsiWilder(closes, period = 14) {
+  const out = new Array(closes.length).fill(null);
+  if (closes.length <= period) return out;
+  let gain = 0, loss = 0;
+  for (let i = 1; i <= period; i++) {
+    const d = closes[i] - closes[i - 1];
+    if (d > 0) gain += d; else loss -= d;
+  }
+  let avgG = gain / period, avgL = loss / period;
+  out[period] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+  for (let i = period + 1; i < closes.length; i++) {
+    const d = closes[i] - closes[i - 1];
+    avgG = (avgG * (period - 1) + Math.max(d, 0)) / period;
+    avgL = (avgL * (period - 1) + Math.max(-d, 0)) / period;
+    out[i] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+  }
+  return out;
+}
+function bollinger(closes, period = 20, mult = 2) {
+  const mid = sma(closes, period);
+  const up = new Array(closes.length).fill(null), lo = new Array(closes.length).fill(null);
+  for (let i = period - 1; i < closes.length; i++) {
+    let s = 0;
+    for (let j = i - period + 1; j <= i; j++) s += (closes[j] - mid[i]) ** 2;
+    const sd = Math.sqrt(s / period);
+    up[i] = mid[i] + mult * sd; lo[i] = mid[i] - mult * sd;
+  }
+  return { mid, up, lo };
+}
+function atr(candles, period = 14) {
+  const tr = candles.map((c, i) => i === 0 ? c.h - c.l : Math.max(c.h - c.l, Math.abs(c.h - candles[i - 1].c), Math.abs(c.l - candles[i - 1].c)));
+  const out = new Array(candles.length).fill(null);
+  if (candles.length <= period) return out;
+  let sum = 0; for (let i = 1; i <= period; i++) sum += tr[i];
+  out[period] = sum / period;
+  for (let i = period + 1; i < candles.length; i++) out[i] = (out[i - 1] * (period - 1) + tr[i]) / period;
+  return out;
+}
+function adxWilder(candles, period = 14) {
+  const n = candles.length;
+  const dx = new Array(n).fill(null), adx = new Array(n).fill(null);
+  if (n <= period * 2) return adx;
+  let sTR = 0, sPlus = 0, sMinus = 0;
+  for (let i = 1; i <= period; i++) {
+    const c = candles[i], p = candles[i - 1];
+    const up = c.h - p.h, dn = p.l - c.l;
+    const plus = (up > dn && up > 0) ? up : 0, minus = (dn > up && dn > 0) ? dn : 0;
+    const tr = Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c));
+    sTR += tr; sPlus += plus; sMinus += minus;
+  }
+  let adxSum = 0, adxCount = 0;
+  for (let i = period + 1; i < n; i++) {
+    const c = candles[i], p = candles[i - 1];
+    const up = c.h - p.h, dn = p.l - c.l;
+    const plus = (up > dn && up > 0) ? up : 0, minus = (dn > up && dn > 0) ? dn : 0;
+    const tr = Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c));
+    sTR = sTR - sTR / period + tr;
+    sPlus = sPlus - sPlus / period + plus;
+    sMinus = sMinus - sMinus / period + minus;
+    const diP = sTR === 0 ? 0 : 100 * sPlus / sTR;
+    const diM = sTR === 0 ? 0 : 100 * sMinus / sTR;
+    const d = (diP + diM) === 0 ? 0 : 100 * Math.abs(diP - diM) / (diP + diM);
+    dx[i] = d;
+    if (i >= period * 2) {
+      adxSum += d; adxCount++;
+      if (adxCount === period) adx[i] = adxSum / period;
+      else if (adxCount > period) adx[i] = (adx[i - 1] * (period - 1) + d) / period;
+    }
+    dx[i] = d;
+  }
+  return adx;
+}
+/* سقف/کف‌های نوسانی (فراکتال ۵ کندلی) برای سطوح حمایت/مقاومت و ساختار HH/HL */
+function swingPoints(candles, left = 2, right = 2) {
+  const highs = [], lows = [];
+  for (let i = left; i < candles.length - right; i++) {
+    let isH = true, isL = true;
+    for (let j = i - left; j <= i + right; j++) {
+      if (j === i) continue;
+      if (candles[j].h >= candles[i].h) isH = false;
+      if (candles[j].l <= candles[i].l) isL = false;
+    }
+    if (isH) highs.push({ idx: i, price: candles[i].h });
+    if (isL) lows.push({ idx: i, price: candles[i].l });
+  }
+  return { highs, lows };
+}
+function trendFromSwings(candles) {
+  const { highs, lows } = swingPoints(candles);
+  const h2 = highs.slice(-2), l2 = lows.slice(-2);
+  if (h2.length < 2 || l2.length < 2) return { dir: "رنج", detail: "ساختار کافی نیست" };
+  const up = h2[1].price > h2[0].price && l2[1].price > l2[0].price;
+  const dn = h2[1].price < h2[0].price && l2[1].price < l2[0].price;
+  if (up) return { dir: "صعودی", detail: "HH و HL متوالی" };
+  if (dn) return { dir: "نزولی", detail: "LH و LL متوالی" };
+  return { dir: "رنج", detail: "بدون سقف/کف معتبر جدید" };
+}
+/* واگرایی/همگرایی حجم: مقایسه جهت قیمت و حجم در ۱۰ کندل اخیر */
+function volumeDivergence(candles) {
+  const n = candles.length;
+  if (n < 12) return { state: "نامشخص", note: "داده کافی نیست" };
+  const seg = candles.slice(-10);
+  const priceUp = seg[seg.length - 1].c > seg[0].o;
+  const vols = seg.map((c) => c.v);
+  const firstHalf = vols.slice(0, 5).reduce((a, b) => a + b, 0) / 5;
+  const secondHalf = vols.slice(5).reduce((a, b) => a + b, 0) / 5;
+  const volUp = secondHalf > firstHalf * 1.05;
+  const volDown = secondHalf < firstHalf * 0.95;
+  if (priceUp && volUp) return { state: "همگرایی صعودی", note: "افزایش حجم در جهت صعود — تأیید روند" };
+  if (!priceUp && volUp) return { state: "همگرایی نزولی", note: "افزایش حجم در جهت نزول — تأیید روند" };
+  if (priceUp && volDown) return { state: "واگرایی نزولی", note: "صعود با کاهش حجم — هشدار ضعف روند صعودی" };
+  if (!priceUp && volDown) return { state: "واگرایی صعودی", note: "نزول با کاهش حجم — هشدار ضعف روند نزولی" };
+  return { state: "خنثی", note: "حجم بدون تغییر معنادار" };
+}
+
+/* ---------- تحلیل سیستم (موتور سیگنال) ---------- */
+function lastClosed(candles) { return candles[candles.length - 2]; } // کندل آخر هنوز باز است
+function detectSetups(candles, sma7, sma99, atrArr, volSma) {
+  const out = [];
+  const i = candles.length - 2; // آخرین کندل بسته‌شده
+  if (i < 3) return out;
+  const c = candles[i], p = candles[i - 1];
+  const body = Math.abs(c.c - c.o);
+  const range = c.h - c.l || 1e-9;
+  const upperShadow = c.h - Math.max(c.o, c.c);
+  const lowerShadow = Math.min(c.o, c.c) - c.l;
+  const atrV = atrArr[i] || range;
+  const volAvg = volSma[i] || c.v;
+  // کندل ستاپ اصلی: شدو حداقل ۱.۵ برابر بدنه
+  const longSetup = lowerShadow >= 1.5 * body && body > 0;
+  const shortSetup = upperShadow >= 1.5 * body && body > 0;
+  const sma7ok = sma7[i] !== null && Math.abs(sma7[i] - c.c) < atrV * 0.6;
+  const above99 = sma99[i] !== null && c.c > sma99[i];
+  if (longSetup) out.push({ name: "کندل ستاپ لانگ", detail: `شدو پایین ${(lowerShadow / (body || 1)).toFixed(1)}× بدنه؛ SMA7 چسبیده: ${sma7ok ? "بله" : "خیر"}؛ بالای SMA99: ${above99 ? "بله" : "خیر"}؛ حجم نسبت به میانگین: ${(c.v / (volAvg || 1)).toFixed(1)}×` });
+  if (shortSetup) out.push({ name: "کندل ستاپ شورت", detail: `شدو بالا ${(upperShadow / (body || 1)).toFixed(1)}× بدنه؛ SMA7 چسبیده: ${sma7ok ? "بله" : "خیر"}؛ زیر SMA99: ${!above99 ? "بله" : "خیر"}؛ حجم نسبت به میانگین: ${(c.v / (volAvg || 1)).toFixed(1)}×` });
+  // اینگلف
+  const prevBody = Math.abs(p.c - p.o);
+  const engulfUp = c.c > c.o && c.o <= Math.min(p.o, p.c) && c.c >= Math.max(p.o, p.c) && body > prevBody;
+  const engulfDn = c.c < c.o && c.o >= Math.max(p.o, p.c) && c.c <= Math.min(p.o, p.c) && body > prevBody;
+  if (engulfUp) out.push({ name: "اینگلف صعودی", detail: "بدنه کندل جدید کندل قبلی را پوشانده — چرخش قدرت به سمت خریدار" });
+  if (engulfDn) out.push({ name: "اینگلف نزولی", detail: "بدنه کندل جدید کندل قبلی را پوشانده — چرخش قدرت به سمت فروشنده" });
+  // بی‌تصمیمی: سایز و شدو بسیار بزرگ + حجم چشمگیر
+  if (range > 2 * atrV && body < range * 0.3 && c.v > volAvg * 1.5)
+    out.push({ name: "کندل بی‌تصمیمی", detail: "سایز و شدو بزرگ با حجم چشمگیر — معمولاً انتهای روند؛ ورود با شکست سقف/کف آن" });
+  // نهنگی: کندل بسیار بزرگ و شارپ
+  if (range > 2.5 * atrV)
+    out.push({ name: "کندل نهنگی ⚠", detail: "کندل بسیار بزرگ و شارپ — بعد از بسته شدن آن وارد معامله نمی‌شویم؛ فقط Stop از پیش گذاشته‌شده" });
+  return out;
+}
+
+function analyze() {
+  const candles = state.candles;
+  const closes = candles.map((c) => c.c);
+  const vols = candles.map((c) => c.v);
+  const sma7 = sma(closes, 7), sma25 = sma(closes, 25), sma99 = sma(closes, 99);
+  const rsi = rsiWilder(closes, 14);
+  const bb = bollinger(closes, 20, 2);
+  const adx = adxWilder(candles, 14);
+  const atrArr = atr(candles, 14);
+  const volSma = sma(vols, 20);
+  const last = candles[candles.length - 1];
+  const lc = lastClosed(candles);
+  const price = last.c;
+  const i = candles.length - 1, j = candles.length - 2;
+  const rsiNow = rsi[j], rsiPrev = rsi[j - 1];
+  const adxNow = adx[j];
+  const atrNow = atrArr[j] || (last.h - last.l);
+  const { highs, lows } = swingPoints(candles);
+  const resLevels = highs.filter((h) => h.price > price).map((h) => h.price).sort((a, b) => a - b);
+  const supLevels = lows.filter((l) => l.price < price).map((l) => l.price).sort((a, b) => b - a);
+  const nearestRes = resLevels[0] ?? null, nextRes = resLevels[1] ?? null;
+  const nearestSup = supLevels[0] ?? null, nextSup = supLevels[1] ?? null;
+  // شمارش برخورد به نزدیک‌ترین سطوح (کندل‌هایی که سقف/کفشان نزدیک سطح است)
+  const countTouches = (level, isRes) => {
+    if (level === null) return 0;
+    let n = 0;
+    for (const c of candles.slice(-120)) {
+      const ext = isRes ? c.h : c.l;
+      if (Math.abs(ext - level) / level < 0.002) n++;
+    }
+    return n;
+  };
+  const touchesRes = countTouches(nearestRes, true);
+  const touchesSup = countTouches(nearestSup, false);
+  const trend = trendFromSwings(candles);
+  const trend4h = trendFromSwings(state.btcCandles4h.length ? state.btcCandles4h : candles);
+  const trend1d = trendFromSwings(state.btcCandles1d.length ? state.btcCandles1d : candles);
+  const volDiv = volumeDivergence(candles);
+  // سلامت روند: ساختار + همگرایی حجم + ADX + خروج از باند
+  let health = { state: "سالم", note: "ساختار منظم و همگرایی حجم" };
+  const exhausted = (bb.up[j] !== null && price > bb.up[j] + atrNow) || (bb.lo[j] !== null && price < bb.lo[j] - atrNow);
+  const weak = volDiv.state.includes("واگرایی") || (adxNow !== null && adxNow < 25 && trend.dir !== "رنج") || trend.dir === "رنج";
+  if (exhausted) health = { state: "خسته", note: "خروج قیمت از سقف/پایین کانال — احتمال ۸۰–۹۰٪ برگشت به داخل کانال" };
+  else if (weak) health = { state: "ضعیف", note: volDiv.state.includes("واگرایی") ? volDiv.note : "ADX زیر ۲۵ یا ساختار رنج — روند ضعیف" };
+  // شکست معتبر: بسته شدن بدنه کندل آخرِ بسته‌شده بالای مقاومت / زیر حمایت
+  const bodyRange = Math.abs(lc.c - lc.o), candleRange = lc.h - lc.l || 1e-9;
+  const prev3 = candles.slice(-5, -2).map((c) => Math.abs(c.h - c.l) / (c.c || 1));
+  const avgPrevRange = prev3.reduce((a, b) => a + b, 0) / prev3.length;
+  const breakoutUp = nearestRes !== null && lc.c > nearestRes && (candleRange / (lc.c || 1)) > avgPrevRange;
+  const breakoutDn = nearestSup !== null && lc.c < nearestSup && (candleRange / (lc.c || 1)) > avgPrevRange;
+  const whaleClosed = detectSetups(candles, sma7, sma99, atrArr, volSma).some((s) => s.name.includes("نهنگی"));
+  // R:R تا سطح بعدی
+  const slLong = nearestSup !== null ? nearestSup : price - atrNow * 1.5;
+  const tpLong = nearestRes !== null ? nearestRes : price + atrNow * 3;
+  const rrLong = (tpLong - price) / Math.max(price - slLong, 1e-9);
+  const slShort = nearestRes !== null ? nearestRes : price + atrNow * 1.5;
+  const tpShort = nearestSup !== null ? nearestSup : price - atrNow * 3;
+  const rrShort = (price - tpShort) / Math.max(slShort - price, 1e-9);
+  // RSI تایم بالاتر (۴ ساعته BTC یا همان نماد)
+  const btc4hCloses = (state.btcCandles4h.length ? state.btcCandles4h : candles).map((c) => c.c);
+  const rsi4h = rsiWilder(btc4hCloses, 14);
+  const rsi4hNow = rsi4h[rsi4h.length - 2];
+  // تأییدیه‌های لانگ/شورت
+  const confLong = [
+    { ok: sma99[j] !== null && price > sma99[j], label: "قیمت بالای SMA 99" },
+    { ok: sma25[j] !== null && price > sma25[j], label: "قیمت بالای SMA 25" },
+    { ok: rsiNow !== null && rsiNow > 65 && rsiPrev !== null && rsiNow >= rsiPrev, label: "RSI در حال ورود به بالای ۷۰" },
+    { ok: rsi4hNow === null || rsi4hNow < 70, label: "RSI تایم ۴ ساعته هنوز زیر ۷۰" },
+    { ok: volDiv.state === "همگرایی صعودی", label: "همگرایی حجم در حرکت صعودی" },
+    { ok: touchesRes >= 3, label: `برخورد به مقاومت ≥ ۳ (${FA.format(touchesRes)} برخورد)` },
+    { ok: trend4h.dir === "صعودی", label: "هم‌جهتی با روند ۴ ساعته BTC" },
+  ];
+  const confShort = [
+    { ok: sma99[j] !== null && price < sma99[j], label: "قیمت زیر SMA 99" },
+    { ok: sma25[j] !== null && price < sma25[j], label: "قیمت زیر SMA 25" },
+    { ok: rsiNow !== null && rsiNow < 35 && rsiPrev !== null && rsiNow <= rsiPrev, label: "RSI در حال ورود به زیر ۳۰" },
+    { ok: rsi4hNow === null || rsi4hNow > 30, label: "RSI تایم ۴ ساعته هنوز بالای ۳۰" },
+    { ok: volDiv.state === "همگرایی نزولی", label: "همگرایی حجم در حرکت نزولی" },
+    { ok: touchesSup >= 3, label: `برخورد به حمایت ≥ ۳ (${FA.format(touchesSup)} برخورد)` },
+    { ok: trend4h.dir === "نزولی", label: "هم‌جهتی با روند ۴ ساعته BTC" },
+  ];
+  const scoreLong = confLong.filter((c) => c.ok).length;
+  const scoreShort = confShort.filter((c) => c.ok).length;
+  const coreLong = (trend4h.dir === "صعودی" || breakoutUp) && rrLong >= 2 && !whaleClosed;
+  const coreShort = (trend4h.dir === "نزولی" || breakoutDn) && rrShort >= 2 && !whaleClosed;
+  let signal = "NO_TRADE", reasons = [], score = 0, tier = null;
+  if (coreLong && coreShort) {
+    signal = "NO_TRADE"; reasons.push("سیگنال لانگ و شورت هم‌زمان فعال‌اند — تعارض، صبر می‌کنیم.");
+  } else if (coreLong && scoreLong >= 2) {
+    signal = "LONG"; score = scoreLong;
+    reasons = confLong.filter((c) => c.ok).map((c) => c.label);
+    if (breakoutUp) reasons.unshift("شکست معتبر مقاومت با بسته شدن بدنه کندل بالای سطح");
+  } else if (coreShort && scoreShort >= 2) {
+    signal = "SHORT"; score = scoreShort;
+    reasons = confShort.filter((c) => c.ok).map((c) => c.label);
+    if (breakoutDn) reasons.unshift("شکست معتبر حمایت با بسته شدن بدنه کندل زیر سطح");
+  } else {
+    signal = "NO_TRADE";
+    if (rrLong < 2 && rrShort < 2) reasons.push(`R:R تا سطح بعدی کمتر از ۲ است (لانگ ${rrLong.toFixed(2)}، شورت ${rrShort.toFixed(2)}) — وتو`);
+    if (adxNow !== null && adxNow < 25) reasons.push(`ADX زیر ۲۵ است (${fmtFa(adxNow, 0)}) — نبود روند؛ اسیلاتورها و کراس‌ها نادیده گرفته می‌شوند`);
+    if (trend.dir === "رنج") reasons.push("بازار در حالت رنج است");
+    if (whaleClosed) reasons.push("کندل نهنگی بسته شده — ورود ممنوع تا تثبیت");
+    if (!coreLong && !coreShort) reasons.push("شرایط اصلی (روند تایم بالا یا شکست معتبر) برقرار نیست");
+    if (reasons.length === 0) reasons.push("تأییدیه‌های کافی جمع نشده است");
+  }
+  if (signal !== "NO_TRADE") {
+    tier = score >= 5 ? { name: "سیف (Safe)", risk: "۰.۷۵٪ تا ۱٪", n: 3 } : score >= 3 ? { name: "معمولی (Normal)", risk: "۰.۵٪ تا ۰.۷۵٪", n: 2 } : { name: "خیلی ریسکی (Very Risky)", risk: "۰.۱٪ تا ۰.۲۵٪", n: 1 };
+  }
+  const setups = detectSetups(candles, sma7, sma99, atrArr, volSma);
+  return {
+    price, sma7, sma25, sma99, rsi, bb, adx, atrArr, volSma,
+    rsiNow, rsi4hNow, adxNow, atrNow,
+    nearestRes, nextRes, nearestSup, nextSup, touchesRes, touchesSup,
+    trend, trend4h, trend1d, volDiv, health,
+    breakoutUp, breakoutDn, whaleClosed,
+    rrLong, rrShort, slLong, tpLong, slShort, tpShort,
+    confLong, confShort, scoreLong, scoreShort,
+    signal, reasons, score, tier, setups,
+    lastClosed: lc,
+  };
+}
+
+/* ---------- دامیننس و TOTAL2 (برای چک‌لیست) ---------- */
+async function loadUsdtMcap() {
+  try {
+    const m = await fetchJson("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=tether&per_page=1", 15000);
+    state.usdtMcap = m && m[0] ? m[0].market_cap : null;
+  } catch (e) { state.usdtMcap = null; }
+}
+
+/* ---------- رندر ---------- */
+function renderSignal() {
+  const a = state.analysis;
+  if (!a) return;
+  setText("symbol-label", state.symbol + " / USDT");
+  setText("tf-label", state.tf);
+  setText("price-value", "$" + fmtPrice(a.price));
+  const t = state.ticker;
+  if (t) {
+    const chg = +t.priceChangePercent;
+    setHtml("price-change", `تغییر ۲۴ ساعته: <span class="${chg >= 0 ? "text-pos" : "text-neg"} num-ltr">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}٪</span> &nbsp;|&nbsp; حجم ۲۴ ساعته: <span class="num-ltr">${fmtPrice(+t.quoteVolume)}</span> USDT`);
+  }
+  const badge = $("#signal-badge");
+  if (a.signal === "LONG") { badge.className = "signal-badge-big signal-long"; badge.textContent = "سیگنال خرید (LONG)"; }
+  else if (a.signal === "SHORT") { badge.className = "signal-badge-big signal-short"; badge.textContent = "سیگنال فروش (SHORT)"; }
+  else { badge.className = "signal-badge-big signal-none"; badge.textContent = "عدم معامله (NO TRADE)"; }
+  setText("signal-score-line", a.signal === "NO_TRADE"
+    ? "سیستم در حالت انتظار (Standby) است — دلایل در زیر آمده است."
+    : `امتیاز تأییدیه: ${FA.format(a.score)} از ۷ — دسته ریسک: ${a.tier.name} (ریسک پیشنهادی ${a.tier.risk} در هر معامله)`);
+  setHtml("signal-reasons", a.reasons.map((r) => `<li>${r}</li>`).join("") || "<li>—</li>");
+  setText("btc-trend-4h", a.trend4h.dir + " (" + a.trend4h.detail + ")");
+  setText("btc-trend-1d", a.trend1d.dir + " (" + a.trend1d.detail + ")");
+  const g = state.global;
+  if (g) {
+    setText("btc-dom", fmtFa(g.market_cap_percentage.btc, 1) + "٪");
+    const total = g.total_market_cap.usd;
+    const usdtDom = state.usdtMcap && total ? (state.usdtMcap / total) * 100 : null;
+    setText("usdt-dom", usdtDom === null ? "—" : fmtFa(usdtDom, 2) + "٪");
+    try {
+      const prevDom = JSON.parse(localStorage.getItem("tg_prev_dom") || "null");
+      if (prevDom && prevDom.btc !== undefined) {
+        const d = g.market_cap_percentage.btc - prevDom.btc;
+        setText("btc-dom", fmtFa(g.market_cap_percentage.btc, 1) + "٪ " + (d > 0.05 ? "(در حال افزایش)" : d < -0.05 ? "(در حال کاهش)" : "(ثابت)"));
+      }
+      localStorage.setItem("tg_prev_dom", JSON.stringify({ btc: g.market_cap_percentage.btc, total2: total * (1 - g.market_cap_percentage.btc / 100) }));
+    } catch (e) { /* localStorage در دسترس نیست */ }
+  }
+  setText("oi-value", state.oi ? "$" + fmtPrice(+state.oi.openInterest) + " " + state.symbol.replace("USDT", "") : "—");
+  setText("funding-value", state.funding && state.funding[0] ? (fmtFa(+state.funding[0].fundingRate * 100, 4) + "٪") : "—");
+  setText("ls-ratio", state.lsRatio && state.lsRatio[0] ? fmtFa(+state.lsRatio[0].longShortRatio, 2) : "—");
+  const h = $("#trend-health");
+  h.textContent = a.health.state + " — " + a.health.note;
+  h.className = "metric-value " + (a.health.state === "سالم" ? "text-pos" : a.health.state === "ضعیف" ? "text-warn" : "text-neg");
+}
+
+function metricCard(label, value, sub, valueClass) {
+  return `<div class="metric"><span class="metric-label">${label}</span><div class="metric-value ${valueClass || ""}">${value}</div>${sub ? `<div class="metric-sub">${sub}</div>` : ""}</div>`;
+}
+function renderIndicators() {
+  const a = state.analysis;
+  if (!a) return;
+  const j = state.candles.length - 2;
+  const cards = [];
+  const rsiV = a.rsiNow;
+  const rsiCls = rsiV === null ? "" : rsiV > 70 ? "text-neg" : rsiV < 30 ? "text-pos" : "";
+  cards.push(metricCard("RSI (14)", rsiV === null ? "—" : fmtFa(rsiV, 1),
+    rsiV === null ? "" : rsiV > 70 ? "اوربای — در شکست مقاومت تأیید مومنتوم است" : rsiV < 30 ? "اورسل — در شکست حمایت تأیید مومنتوم است" : "خط ۵۰ نقطه عطف است", rsiCls));
+  cards.push(metricCard("ADX (14)", a.adxNow === null ? "—" : fmtFa(a.adxNow, 0),
+    a.adxNow === null ? "داده کافی نیست" : a.adxNow < 25 ? "زیر ۲۵ — نبود روند" : a.adxNow >= 35 ? "بالای ۳۵ — روند قوی" : "روند متوسط",
+    a.adxNow !== null && a.adxNow < 25 ? "text-warn" : "text-pos"));
+  const s7 = a.sma7[j], s25 = a.sma25[j], s99 = a.sma99[j];
+  cards.push(metricCard("SMA 7 / 25 / 99",
+    s99 === null ? "—" : (a.price > s99 ? "بالای ۹۹" : "زیر ۹۹"),
+    s7 !== null && s25 !== null ? `قیمت ${fmtPrice(a.price)} | SMA7 ${fmtPrice(s7)} | SMA25 ${fmtPrice(s25)} | SMA99 ${fmtPrice(s99)}` : "",
+    s99 !== null ? (a.price > s99 ? "text-pos" : "text-neg") : ""));
+  const bbPos = a.bb.up[j] !== null ? (a.price > a.bb.up[j] ? "بالای باند بالا — فشار شدید خرید" : a.price < a.bb.lo[j] ? "زیر باند پایین — فشار شدید فروش" : "داخل باند") : "—";
+  cards.push(metricCard("بولینگر ۲۰ (±۲)", bbPos, a.bb.mid[j] !== null ? `خط وسط ${fmtPrice(a.bb.mid[j])}` : ""));
+  cards.push(metricCard("ساختار بازار", a.trend.dir, a.trend.detail, a.trend.dir === "صعودی" ? "text-pos" : a.trend.dir === "نزولی" ? "text-neg" : "text-warn"));
+  cards.push(metricCard("حجم — واگرایی/همگرایی", a.volDiv.state, a.volDiv.note,
+    a.volDiv.state.includes("همگرایی") ? "text-pos" : a.volDiv.state.includes("واگرایی") ? "text-neg" : ""));
+  cards.push(metricCard("نزدیک‌ترین مقاومت", a.nearestRes === null ? "—" : "$" + fmtPrice(a.nearestRes),
+    a.nearestRes === null ? "" : `${FA.format(a.touchesRes)} برخورد | فاصله ${fmtFa(((a.nearestRes - a.price) / a.price) * 100, 2)}٪`));
+  cards.push(metricCard("نزدیک‌ترین حمایت", a.nearestSup === null ? "—" : "$" + fmtPrice(a.nearestSup),
+    a.nearestSup === null ? "" : `${FA.format(a.touchesSup)} برخورد | فاصله ${fmtFa(((a.price - a.nearestSup) / a.price) * 100, 2)}٪`));
+  cards.push(metricCard("R:R لانگ / شورت", `<span class="num-ltr">${a.rrLong.toFixed(2)} / ${a.rrShort.toFixed(2)}</span>`,
+    "حداقل مجاز سیستم: ۲ — کمتر از آن وتو است"));
+  setHtml("indicators-grid", cards.join(""));
+  setHtml("setups-list", a.setups.length
+    ? a.setups.map((s) => `<div class="check-item"><span class="check-ico ${s.name.includes("نهنگی") ? "check-warn" : "check-pass"}">${s.name.includes("نهنگی") ? "!" : "✓"}</span><div><strong>${s.name}</strong><div class="muted">${s.detail}</div></div></div>`).join("")
+    : `<div class="empty-state">در کندل‌های اخیر هیچ ستاپ کندلی (کندل ستاپ / اینگلف / بی‌تصمیمی / نهنگی) شناسایی نشد.</div>`);
+}
+
+function checkRow(name, status, detail) {
+  const ico = status === "pass" ? ["check-pass", "✓"] : status === "fail" ? ["check-fail", "✕"] : status === "warn" ? ["check-warn", "!"] : ["check-na", "—"];
+  return `<div class="check-item"><span class="check-ico ${ico[0]}">${ico[1]}</span><div><strong>${name}</strong><div class="muted">${detail}</div></div></div>`;
+}
+function renderChecklist() {
+  const a = state.analysis;
+  if (!a) return;
+  const sig = a.signal;
+  const dir = sig === "LONG" ? 1 : sig === "SHORT" ? -1 : 0;
+  const rows = [];
+  // ۱ BTC Check
+  const btcOk = dir === 1 ? a.trend4h.dir === "صعودی" : dir === -1 ? a.trend4h.dir === "نزولی" : null;
+  rows.push(checkRow("۱) BTC Check — روند و سطوح کلیدی بیت‌کوین",
+    btcOk === null ? "na" : btcOk ? "pass" : "fail",
+    `روند ۴ ساعته: ${a.trend4h.dir} | روزانه: ${a.trend1d.dir}`));
+  // ۲ BTC.D
+  const g = state.global;
+  rows.push(checkRow("۲) BTC.D Check — دامیننس بیت‌کوین",
+    g ? (dir === 0 ? "na" : "warn") : "na",
+    g ? `دامیننس فعلی ${fmtFa(g.market_cap_percentage.btc, 1)}٪ — برای لانگ آلت‌کوین، کاهش دامیننس به نفع آلت‌هاست؛ برای لانگ BTC افزایش آن به نفع BTC است.` : "داده CoinGecko در دسترس نیست"));
+  // ۳ TOTAL2 / USDT.D
+  let total2Txt = "—";
+  if (g) {
+    const total2 = g.total_market_cap.usd * (1 - g.market_cap_percentage.btc / 100);
+    const usdtDom = state.usdtMcap ? (state.usdtMcap / g.total_market_cap.usd) * 100 : null;
+    total2Txt = `TOTAL2 ≈ ${fmtPrice(total2)} دلار | USDT.D ${usdtDom === null ? "—" : fmtFa(usdtDom, 2) + "٪"} — ریزش USDT.D با صعود TOTAL2 هم‌جهت با لانگ است.`;
+  }
+  rows.push(checkRow("۳) TOTAL2 / USDT.D Check — تأیید کل بازار", g ? "na" : "na", total2Txt));
+  // ۴ Coin Check
+  const nearLevel = dir >= 0 ? a.nearestRes : a.nearestSup;
+  const dist = nearLevel === null ? null : Math.abs(nearLevel - a.price) / a.price * 100;
+  rows.push(checkRow("۴) Coin Check — فاصله کوین تا شکست",
+    dist === null ? "na" : dist < 2 ? "pass" : dist < 5 ? "warn" : "fail",
+    dist === null ? "سطح نزدیک پیدا نشد" : `نزدیک‌ترین سطح ${fmtPrice(nearLevel)} — فاصله ${fmtFa(dist, 2)}٪ از قیمت فعلی`));
+  // ۵ Touch Check
+  const touches = dir >= 0 ? a.touchesRes : a.touchesSup;
+  rows.push(checkRow("۵) Touch Check — تعداد برخورد به سطح",
+    touches >= 3 ? "pass" : touches === 2 ? "warn" : "fail",
+    `${FA.format(touches)} برخورد — برخورد بیشتر یعنی سطح ضعیف‌تر و شکست قوی‌تر`));
+  // ۶ Breakout Check
+  const brk = dir >= 0 ? a.breakoutUp : a.breakoutDn;
+  rows.push(checkRow("۶) Breakout Check — قدرت کندل شکست",
+    brk ? "pass" : "fail",
+    brk ? "بدنه کندل بسته‌شده از سطح عبور کرده و دامنه آن از میانگین ۳ کندل قبلی بیشتر است" : "شکست معتبر (بسته شدن بدنه بالای/زیر سطح) رخ نداده است"));
+  // ۷ RSI Check
+  const rsiOk = dir === 1 ? (a.rsiNow !== null && a.rsiNow > 65) : dir === -1 ? (a.rsiNow !== null && a.rsiNow < 35) : null;
+  rows.push(checkRow("۷) RSI Check — ورود به ناحیه اکستریم",
+    rsiOk === null ? "na" : rsiOk ? "pass" : "warn",
+    `RSI تایم معامله: ${a.rsiNow === null ? "—" : fmtFa(a.rsiNow, 1)} | RSI چهار ساعته: ${a.rsi4hNow === null ? "—" : fmtFa(a.rsi4hNow, 1)} — بررسی در لحظات پایانی قبل از Close کندل`));
+  // ۸ Trend Check
+  const align = (a.trend1d.dir === a.trend4h.dir && a.trend4h.dir === a.trend.dir);
+  rows.push(checkRow("۸) Trend Check — هم‌راستایی HWC / MWC / LWC",
+    align ? "pass" : "warn",
+    `روزانه (HWC): ${a.trend1d.dir} | ۴ ساعته (MWC): ${a.trend4h.dir} | تایم معامله (LWC): ${a.trend.dir}`));
+  // ۹ Target Check (وتو)
+  const rr = dir >= 0 ? a.rrLong : a.rrShort;
+  rows.push(checkRow("۹) Target Check (وتو) — حداقل R:R برابر ۲",
+    rr >= 2 ? "pass" : "fail",
+    `R:R تا سطح بعدی: ${rr.toFixed(2)} — ${rr >= 2 ? "قبول" : "منفی یعنی معامله لغو است"}`));
+  // ۱۰ Risk Check
+  const riskPct = parseFloat($("#calc-risk").value) || 0;
+  const lossToday = parseFloat($("#calc-loss-today").value) || 0;
+  const riskOk = riskPct > 0 && riskPct <= 1 && lossToday + riskPct <= 1.5;
+  rows.push(checkRow("۱۰) Risk Check — درصد ریسک و سقف ضرر روزانه",
+    riskOk ? "pass" : "fail",
+    `ریسک این معامله ${fmtFa(riskPct, 2)}٪ | ضرر امروز ${fmtFa(lossToday, 1)}٪ — سقف ضرر روزانه ۱.۵٪ و سقف هر معامله ۱٪ است`));
+  const evaluated = rows.length;
+  const passes = rows.filter((r) => r.includes("check-pass")).length;
+  setText("checklist-score", `${FA.format(passes)} از ${FA.format(evaluated)} تیک مثبت`);
+  setHtml("checklist", rows.join(""));
+}
+
+function renderOrderbook() {
+  const d = state.depth;
+  if (!d) { setHtml("orderbook-grid", `<div class="empty-state">داده اوردر بوک در دسترس نیست.</div>`); return; }
+  const walls = (side) => side
+    .map(([p, q]) => ({ price: +p, qty: +q, notional: +p * +q }))
+    .sort((a, b) => b.notional - a.notional).slice(0, 5);
+  const asks = walls(d.asks), bids = walls(d.bids);
+  const wallRow = (w, cls) => `<div class="metric"><span class="metric-label">${cls === "ask" ? "دیوار فروش" : "دیوار خرید"} — <span class="num-ltr">$${fmtPrice(w.price)}</span></span><div class="metric-value num-ltr">$${fmtPrice(w.notional)}</div><div class="metric-sub">حجم: ${fmtPrice(w.qty)} ${state.symbol.replace("USDT", "")}</div></div>`;
+  setHtml("orderbook-grid",
+    asks.map((w) => wallRow(w, "ask")).join("") + bids.map((w) => wallRow(w, "bid")).join(""));
+}
+
+/* ---------- چارت کندل ---------- */
+function drawChart() {
+  const canvas = $("#price-chart");
+  const a = state.analysis;
+  if (!canvas || !a || state.candles.length < 30) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth || 1100, H = 320;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+  const data = state.candles.slice(-120);
+  const n = data.length;
+  let lo = Infinity, hi = -Infinity;
+  for (const c of data) { lo = Math.min(lo, c.l); hi = Math.max(hi, c.h); }
+  const j0 = state.candles.length - 120;
+  for (let k = 0; k < n; k++) {
+    const idx = j0 + k;
+    const u = a.bb.up[idx], l = a.bb.lo[idx];
+    if (u !== null) { hi = Math.max(hi, u); lo = Math.min(lo, l); }
+  }
+  const pad = (hi - lo) * 0.06 || 1;
+  hi += pad; lo -= pad;
+  const X = (k) => (k + 0.5) * (W / n);
+  const Y = (p) => H - ((p - lo) / (hi - lo)) * (H - 24) - 8;
+  const bw = Math.max(2, (W / n) * 0.6);
+  // بولینگر
+  ctx.beginPath();
+  let started = false;
+  for (let k = 0; k < n; k++) {
+    const u = a.bb.up[j0 + k]; if (u === null) continue;
+    if (!started) { ctx.moveTo(X(k), Y(u)); started = true; } else ctx.lineTo(X(k), Y(u));
+  }
+  for (let k = n - 1; k >= 0; k--) {
+    const l = a.bb.lo[j0 + k]; if (l === null) continue;
+    ctx.lineTo(X(k), Y(l));
+  }
+  ctx.closePath(); ctx.fillStyle = "rgba(100,116,139,.12)"; ctx.fill();
+  // سطوح حمایت/مقاومت
+  const drawLevel = (price, color) => {
+    if (price === null || price < lo || price > hi) return;
+    ctx.strokeStyle = color; ctx.setLineDash([6, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, Y(price)); ctx.lineTo(W, Y(price)); ctx.stroke();
+    ctx.setLineDash([]);
+  };
+  drawLevel(a.nearestRes, "rgba(239,68,68,.8)");
+  drawLevel(a.nextRes, "rgba(239,68,68,.4)");
+  drawLevel(a.nearestSup, "rgba(16,185,129,.8)");
+  drawLevel(a.nextSup, "rgba(16,185,129,.4)");
+  // کندل‌ها
+  for (let k = 0; k < n; k++) {
+    const c = data[k], x = X(k);
+    const up = c.c >= c.o, col = up ? "#10b981" : "#ef4444";
+    ctx.strokeStyle = col; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, Y(c.h)); ctx.lineTo(x, Y(c.l)); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.fillRect(x - bw / 2, Y(Math.max(c.o, c.c)), bw, Math.max(1, Math.abs(Y(c.o) - Y(c.c))));
+  }
+  // SMAها
+  const drawLine = (arr, color) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath();
+    let started = false;
+    for (let k = 0; k < n; k++) {
+      const v = arr[j0 + k]; if (v === null) continue;
+      if (!started) { ctx.moveTo(X(k), Y(v)); started = true; } else ctx.lineTo(X(k), Y(v));
+    }
+    ctx.stroke();
+  };
+  drawLine(a.sma7, "#38bdf8");
+  drawLine(a.sma25, "#f59e0b");
+  drawLine(a.sma99, "#a78bfa");
+  // برچسب قیمت آخر
+  ctx.fillStyle = "#f1f5f9"; ctx.font = "12px Vazirmatn, Tahoma";
+  ctx.fillText("$" + fmtPrice(a.price), 6, 16);
+}
+
+/* ---------- دفترچه قوانین ---------- */
+const RULEBOOK = [
+  { t: "۱) روند و سلامت روند", items: [
+    "صعودی = HH و HL متوالی؛ نزولی = LH و LL متوالی؛ خنثی = باکس افقی.",
+    "داو: روند اصلی، ثانویه (اصلاح) و جزئی (نویز). سایکل‌ها: HWC بزرگ، MWC متوسط، LWC کوچک. چارت حتماً لگاریتمی.",
+    "خط روند: ۲ برخورد موقت، ۳ برخورد تأییدشده. شکست باید قیمتی باشد نه زمانی. تغییر روند فقط با شکست کف/سقف معتبر، از تایم بالا به پایین.",
+    "روند سالم: دامنه ثابت، موج حرکتی بزرگ‌تر از اصلاح، سایز کندل یکنواخت، همگرایی حجم.",
+    "ضعف روند: کاهش حجم در جهت روند (مهم‌ترین نشانه)، کاهش شیب، کوچک شدن دامنه و سایز کندل، افزایش شدو.",
+    "خستگی: عبور از سقف کانال صعودی / کف کانال نزولی با احتمال ۸۰–۹۰٪ برگشت به داخل کانال؛ حرکات شارپ هیجانی (فومو).",
+  ]},
+  { t: "۲) حمایت و مقاومت", items: [
+    "انواع: استاتیک (سطوح گذشته و اعداد رند)، داینامیک (خط روند، SMA 25، بولینگر)، حجمی (بیشترین حجم در ۲۰۰ کندل اخیر).",
+    "خط دقیق به‌جای محدوده. حداقل ۲ برخورد برای رسم. اعتبار با تایم‌فریم بالا می‌رود؛ سطوح HWC برای MWC و LWC معتبرند.",
+    "شکست معتبر: بسته شدن بدنه کندل بالای مقاومت / زیر حمایت. اطمینان بیشتر: دامنه کندل شکست بیشتر از میانگین ۳ کندل قبلی، و شکست پس از برخورد دوم/سوم.",
+    "شکست کاذب: برگشت به محدوده پس از شکست؛ مدیریت سرمایه و استاپ آن را پوشش می‌دهد. پولبک همیشگی نیست.",
+  ]},
+  { t: "۳) کندل‌ستاپ‌ها", items: [
+    "کندل ستاپ (اصلی): شدو ۱.۵ تا ۲ برابر بدنه؛ فقط در راستای روند اصلی، ترجیحاً موج دوم. تأیید: SMA 7 چسبیده، فیلتر SMA 99، حجم. ورود: Stop Buy/Sell بالای/زیر شدو. استاپ: پشت شدوی بلند.",
+    "اینگلف: پوشش کامل بدنه کندل(های) قبلی؛ پس از ضعف روند و کاهش حجم. استاپ پشت Low/High همان کندل.",
+    "بی‌تصمیمی: سایز و شدو بسیار بزرگ + حجم چشمگیر؛ ورود با شکست سقف/کف آن.",
+    "نهنگی: کندل بسیار بزرگ و شارپ؛ بعد از بسته شدن آن وارد نمی‌شویم — فقط Stop از پیش گذاشته‌شده.",
+    "الگوهای کلاسیک (همر، دوجی و...) شرایط دقیق معاملاتی و حد ضرر مستقل در منابع مشخص نشده است.",
+  ]},
+  { t: "۴) اوردر بوک", items: [
+    "Limit (میکر) در اوردر بوک دیده می‌شود؛ Market (تیکر) دیده نمی‌شود و عامل حرکت قیمت است.",
+    "حدود ۳۰٪ دیوارهای سنگین ممکن است فیک باشند؛ اردرهای استاپ واقعی‌اند.",
+    "هرگز صرفاً به‌خاطر سنگینی دیوار خرید/فروش پوزیشن باز نمی‌کنیم؛ اوردر بوک ابزار سیگنال مستقل نیست.",
+    "بهینه‌سازی: Stop Buy بعد از دیوار فروش؛ استاپ پشت دیوار سنگین؛ در تردید بین دو سطح، سطحی که اردر بیشتری دارد ملاک است. مرجع: بایننس.",
+  ]},
+  { t: "۵) حجم و اوپن اینترست", items: [
+    "ماتریس حجم: صعود + حجم افزایشی = تأیید صعودی؛ نزول + حجم افزایشی = تأیید نزولی؛ صعود + حجم کاهشی = واگرایی نزولی؛ نزول + حجم کاهشی = واگرایی صعودی.",
+    "در روند سالم حجم در اصلاح کم می‌شود. کاهش تدریجی حجم در باکس رنج = تجمع استاپ‌اردرها و زمینه شکست شارپ.",
+    "اوپن اینترست = تعداد پوزیشن‌های باز؛ همراه نسبت لانگ/شورت و پوزیشن تاپ‌تریدرها بررسی می‌شود. ماتریس عددی قطعی و فاندینگ ریت در منابع مشخص نشده است.",
+  ]},
+  { t: "۶) اندیکاتورها و اسیلاتورها", items: [
+    "قانون پایه: اندیکاتور فقط سیگنال و تأییدیه می‌دهد، هرگز تریگر ورود نیست (تریگر فقط قیمت است). در رنج، اسیلاتورها و کراس‌ها بی‌اعتبارند.",
+    "RSI دوره ۱۴: ورود به بالای ۷۰ در شکست مقاومت و زیر ۳۰ در شکست حمایت = بهترین تأیید شکست. خط ۵۰ نقطه عطف. فیلتر مولتی‌تایم‌فریم.",
+    "MACD را مدرس حذف کرده (از Three SMA استفاده می‌کند). کراس خط صفر معمولاً دیر است.",
+    "بولینگر ۲۰ (±۱ و ±۲): فقط در جهت روند. خروج از باند = فشار شدید، نه سیگنال بازگشت. ترکیب BB روی RSI(14).",
+    "Three SMA ‏۷/۲۵/۹۹: ‏۷ مومنتوم، ۲۵ حمایت/مقاومت قوی، ۹۹ فیلتر جهت (بالای ۹۹ فقط لانگ، زیر ۹۹ فقط شورت).",
+    "ADX: زیر ۲۵ نبود روند؛ بالای ۲۵–۳۵ روند قوی. استوکاستیک و CCI حذف شده‌اند؛ استفاده هم‌زمان از چند اسیلاتور هم‌دیتا ممنوع.",
+  ]},
+  { t: "۷) مدیریت ریسک و سرمایه", items: [
+    "فرمول: کل سرمایه × درصد ریسک = سایز پوزیشن (مارجین) × لوریج × درصد استاپ‌لاس. سایز نهایی ۳٪ کمتر به‌خاطر کارمزد.",
+    "لوریج ۱۰ → استاپ‌لاس حداکثر ۸٪؛ لوریج ۲۰ → حداکثر ۴.۸٪ (تا پیش از استاپ لیکویید نشوید).",
+    "سقف ضرر روزانه ۱.۵٪؛ سقف هر معامله ۱٪ (مدرس معمولاً ۰.۲۵٪ تا ۰.۵٪). ریسک متغیر: خیلی ریسکی ۰.۱–۰.۲۵٪، معمولی ۰.۵–۰.۷۵٪، سیف ۰.۷۵–۱٪.",
+    "حداقل R:R برابر ۲. پس از ۳ استاپ متوالی توقف و بازبینی؛ پس از ۴ استاپ کاهش ریسک به ۰.۲۵٪.",
+    "پلکان سود: ۰.۵٪ → پس از ۲٪ سود ۰.۷۵٪ → پس از ۳.۵٪ سود ۱٪ → پس از ۵.۵٪ سود ۱.۲۵٪.",
+    "ورود بدون حد ضرر ممنوع؛ جابه‌جایی استاپ در جهت افزایش ضرر ممنوع؛ تایم‌فریم زیر ۱۵ دقیقه ممنوع؛ ژورنال لحظه‌ای در اکسل.",
+  ]},
+  { t: "۸) قوانین ورود و خروج", items: [
+    "۷ ستاپ ورود: شکست باکس با Close کندل، پولبک به باکس شکسته‌شده، شکست سقف/کف جدید پس از باکس (موج دوم)، کندل ستاپ در موج دوم، ورود RSI به >70 یا <30 هم‌زمان با شکست، رنج زیر مقاومت/بالای حمایت و شکست، برخورد ۳–۴ بار + Stop برای شکار حرکت نهنگی. مکمل: V-Pattern و ستاپ Fake.",
+    "ورود با Stop Buy/Sell (تایپ Market) پشت دیوار اوردر بوک یا پس از Close کندل؛ دوری از Market Order هیجانی.",
+    "استاپ: موج دوم/کندل ستاپ/ADX ضعیف → کوچک؛ الگوها و شکست‌های اصلی → سیف/بزرگ، همیشه بهینه پشت دیوار سنگین.",
+    "خروج: خلاف روند اصلی → بستن کامل روی R:R 2؛ در جهت روند → سیو پلکانی R:R 2، 5، 10 + نگه داشتن ۱۰–۱۵٪. ریسک‌فری روی R:R 2 با بستن ۳۲–۳۳٪ حجم.",
+    "خروج اضطراری: واگرایی حجم همراه با شکست ساختار یا کندل نهنگی غیرمنتظره — قانون عددی ثابت دیگری در منابع مشخص نشده است.",
+  ]},
+  { t: "۹) چک‌لیست پیش از معامله و جدول سیگنال", items: [
+    "۱۰ مرحله: BTC ،BTC.D ،TOTAL2/USDT.D ،Coin ،Touch ،Breakout ،RSI ،Trend ،Target (وتو: R:R حداقل ۲) ،Risk.",
+    "LONG: روند تایم بالا صعودی یا شکست معتبر مقاومت + بسته شدن بدنه بالای خط دقیق + R:R ≥ ۲ + تایم ≥ ۱۵ دقیقه + بدون کندل نهنگی بسته‌شده.",
+    "SHORT: معکوس همین شرایط. NO TRADE: ‏R:R کمتر از ۲، رنج یا ADX زیر ۲۵، کندل نهنگی بسته‌شده، عبور از سقف ضرر روزانه یا ۳ استاپ متوالی.",
+  ]},
+];
+function renderRulebook() {
+  setHtml("rulebook", RULEBOOK.map((s) =>
+    `<details class="rule"><summary>${s.t}</summary><div class="rule-body"><ul>${s.items.map((i) => `<li>${i}</li>`).join("")}</ul></div></details>`).join(""));
+}
+
+/* ---------- ماشین‌حساب‌ها ---------- */
+function maxSlForLev(lev) {
+  if (lev <= 10) return 8;
+  if (lev >= 20) return 4.8;
+  return 8 - (lev - 10) * 0.32;
+}
+function calcRisk() {
+  const capital = parseFloat($("#calc-capital").value) || 0;
+  const riskPct = parseFloat($("#calc-risk").value) || 0;
+  const lev = parseFloat($("#calc-lev").value) || 1;
+  const slPct = parseFloat($("#calc-sl").value) || 0;
+  const lossToday = parseFloat($("#calc-loss-today").value) || 0;
+  const box = $("#calc-result"), warns = $("#calc-warnings");
+  if (capital <= 0 || riskPct <= 0 || slPct <= 0) { box.textContent = "سرمایه، درصد ریسک و استاپ‌لاس را وارد کنید."; warns.innerHTML = ""; return; }
+  const riskUsd = capital * riskPct / 100;
+  const margin = riskUsd / (lev * slPct / 100);
+  const notional = margin * lev;
+  const marginFee = margin * 0.97;
+  const maxSl = maxSlForLev(lev);
+  box.innerHTML = `ریسک دلاری: <strong class="num-ltr">$${fmtPrice(riskUsd)}</strong> &nbsp;|&nbsp; مارجین (سایز پوزیشن): <strong class="num-ltr">$${fmtPrice(margin)}</strong> &nbsp;|&nbsp; حجم نامی پوزیشن: <strong class="num-ltr">$${fmtPrice(notional)}</strong> &nbsp;|&nbsp; مارجین نهایی با کسر ۳٪ کارمزد: <strong class="num-ltr">$${fmtPrice(marginFee)}</strong>`;
+  const w = [];
+  if (slPct > maxSl) w.push(`<div class="alert-box alert-error">استاپ‌لاس ${fmtFa(slPct, 1)}٪ با لوریج ${FA.format(lev)} بیشتر از حد مجاز ${fmtFa(maxSl, 1)}٪ است — پیش از رسیدن به استاپ لیکویید می‌شوید.</div>`);
+  if (riskPct > 1) w.push(`<div class="alert-box alert-error">ریسک ${fmtFa(riskPct, 2)}٪ در هر معامله بیشتر از سقف ۱٪ سیستم است.</div>`);
+  if (lossToday + riskPct > 1.5) w.push(`<div class="alert-box alert-warning">ضرر امروز (${fmtFa(lossToday, 1)}٪) + ریسک این معامله (${fmtFa(riskPct, 2)}٪) از سقف ضرر روزانه ۱.۵٪ عبور می‌کند.</div>`);
+  if (state.analysis && state.analysis.tier) w.push(`<div class="alert-box alert-warning">دسته ریسک سیگنال فعلی: ${state.analysis.tier.name} — ریسک پیشنهادی ${state.analysis.tier.risk} در هر معامله است.</div>`);
+  warns.innerHTML = w.join("");
+}
+function calcRR() {
+  const e = parseFloat($("#rr-entry").value);
+  const s = parseFloat($("#rr-sl").value);
+  const t = parseFloat($("#rr-tp").value);
+  const box = $("#rr-result");
+  if (!e || !s || !t) { box.textContent = "قیمت ورود، حد ضرر و تارگت را وارد کنید."; return; }
+  const isLong = t > e;
+  const risk = Math.abs(e - s), reward = Math.abs(t - e);
+  if (risk === 0) { box.textContent = "حد ضرر نباید برابر قیمت ورود باشد."; return; }
+  const rr = reward / risk;
+  const dirTxt = isLong ? "لانگ" : "شورت";
+  const ok = rr >= 2;
+  box.innerHTML = `جهت: <strong>${dirTxt}</strong> &nbsp;|&nbsp; ریسک: <span class="num-ltr">$${fmtPrice(risk)}</span> &nbsp;|&nbsp; ریوارد: <span class="num-ltr">$${fmtPrice(reward)}</span> &nbsp;|&nbsp; <strong class="${ok ? "text-pos" : "text-neg"}">R:R = <span class="num-ltr">${rr.toFixed(2)}</span></strong> — ${ok ? "قبول (حداقل ۲)" : "وتو — کمتر از ۲، معامله لغو است"}`;
+  if (ok) {
+    const step = (mult) => isLong ? e + risk * mult : e - risk * mult;
+    box.innerHTML += `<div class="muted" style="margin-top:.4rem">سیو سود پلکانی: R:R 2 در <span class="num-ltr">$${fmtPrice(step(2))}</span> — R:R 5 در <span class="num-ltr">$${fmtPrice(step(5))}</span> — R:R 10 در <span class="num-ltr">$${fmtPrice(step(10))}</span> (نگه داشتن ۱۰–۱۵٪ برای موج‌های بعدی)</div>`;
+  }
+}
+
+/* ---------- وضعیت و بروزرسانی ---------- */
+function setStatus(mode, text) {
+  const dot = $("#global-status-dot"), txt = $("#global-status-text");
+  dot.className = "status-dot" + (mode === "ok" ? " ok" : mode === "err" ? " err" : "");
+  txt.textContent = text;
+}
+async function refreshAll(manual) {
+  if (state.refreshing) return;
+  state.refreshing = true;
+  setStatus("", "در حال دریافت داده‌های زنده...");
+  const errBox = $("#market-error");
+  errBox.classList.add("hidden");
+  try {
+    await loadMarket();
+    await Promise.allSettled([loadGlobal(), loadFutures(), loadUsdtMcap()]);
+    state.analysis = analyze();
+    renderSignal(); renderIndicators(); renderChecklist(); renderOrderbook(); drawChart();
+    state.lastUpdate = new Date();
+    setStatus("ok", "داده‌های زنده به‌روز است — آخرین بروزرسانی " + state.lastUpdate.toLocaleTimeString("fa-IR"));
+  } catch (e) {
+    setStatus("err", "دریافت داده ناموفق بود — اتصال اینترنت یا دسترسی به Binance را بررسی کنید");
+    errBox.textContent = "دریافت قیمت و کندل از Binance ناموفق بود (" + (e && e.message ? e.message : "خطای شبکه") + "). اگر در ایران هستید، ممکن است نیاز به VPN باشد؛ داده‌های قبلی (در صورت وجود) نمایش داده می‌شوند.";
+    errBox.classList.remove("hidden");
+  } finally {
+    state.refreshing = false;
+    state.refreshTimer = 30;
+  }
+}
+setInterval(() => {
+  if (state.refreshing) return;
+  state.refreshTimer -= 1;
+  setText("auto-refresh-timer", state.refreshTimer + "s");
+  if (state.refreshTimer <= 0) refreshAll(false);
+}, 1000);
+
+function bindCalcInputs() {
+  ["calc-capital", "calc-risk", "calc-lev", "calc-sl", "calc-loss-today"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => { calcRisk(); renderChecklist(); try { localStorage.setItem("tg_" + id, el.value); } catch (e) {} });
+    try { const v = localStorage.getItem("tg_" + id); if (v !== null) el.value = v; } catch (e) {}
+  });
+  ["rr-entry", "rr-sl", "rr-tp"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", calcRR);
+  });
+  // پیش‌فرض R:R از قیمت و سطوح فعلی
+  const fillRR = () => {
+    const a = state.analysis; if (!a) return;
+    if (!$("#rr-entry").value) $("#rr-entry").value = a.price.toFixed(2);
+    if (!$("#rr-sl").value) $("#rr-sl").value = (a.signal === "SHORT" ? a.slShort : a.slLong).toFixed(2);
+    if (!$("#rr-tp").value) $("#rr-tp").value = (a.signal === "SHORT" ? a.tpShort : a.tpLong).toFixed(2);
+    calcRR();
+  };
+  document.getElementById("rr-entry").addEventListener("focus", fillRR);
+}
+
+function init() {
+  renderRulebook();
+  bindCalcInputs();
+  $$(".seg-btn[data-symbol]").forEach((b) => b.addEventListener("click", () => {
+    $$(".seg-btn[data-symbol]").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    state.symbol = b.dataset.symbol;
+    refreshAll(true);
+  }));
+  $$(".seg-btn[data-tf]").forEach((b) => b.addEventListener("click", () => {
+    $$(".seg-btn[data-tf]").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    state.tf = b.dataset.tf;
+    refreshAll(true);
+  }));
+  $("#manual-refresh-btn").addEventListener("click", () => refreshAll(true));
+  window.addEventListener("resize", drawChart);
+  calcRisk();
+  refreshAll(false);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
